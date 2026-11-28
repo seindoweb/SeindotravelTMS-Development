@@ -410,7 +410,6 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                             </div>
 
                             <div className="pt-1">
-                                {rawOrderCodeForUrl}
                                 {isIssued ? (
                                     <div className="space-y-2">
                                         <Link
@@ -442,7 +441,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                                 }
                                                 className="gap-2 py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-extrabold shadow-md hover:shadow-lg group inline-flex w-full cursor-pointer items-center justify-center transition-all active:scale-[0.98]"
                                             >
-                                                ISSUE HOTEL SEKARANG
+                                                HOTEL ISSUED NOW
                                             </button>
                                         ) : (
                                             <button

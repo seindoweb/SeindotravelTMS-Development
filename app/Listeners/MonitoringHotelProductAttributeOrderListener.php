@@ -3,8 +3,12 @@
 namespace App\Listeners;
 
 use App\Constants\ModelConstant;
+use App\Constants\SupplierAndBalanceConstant;
 use App\Events\MonitoringHotelProductAttributeOrderEvent;
+use App\Http\Controllers\Pages\Finances\FinanceSupplierController;
 use App\Models\OrderProductAttribute;
+use App\Models\Supplier;
+use App\Models\SupplierBalanceTransaction;
 use App\Services\HotelMicroserviceApi\IssueBooking as IssueBookingMg;
 use App\Services\HotelMicroserviceApi\ReservationDetails;
 use Illuminate\Support\Carbon;
@@ -72,10 +76,35 @@ class MonitoringHotelProductAttributeOrderListener
         }
     }
 
-    public function handleOrderStatusMg(string $order_status)
+    public function handleOrderStatusMg(Supplier $supplier, string $order_status, string $provider_booking_id)
     {
         switch ($order_status) {
             case 'CONF':
+                $http = null;
+                $dataCollectionCount = 0;
+                $dataCollectionStatus = 'success';
+                do {
+                    $reqHttp = [
+                        'providerBookingID' => $provider_booking_id
+                    ];
+
+                    $http = ReservationDetails::getReservationDetails($reqHttp);
+                    $dataCollectionStatus = $http['meta']['status'];
+                    $dataCollectionCount++;
+                    sleep(3);
+                } while ($dataCollectionCount < 3 && $dataCollectionStatus === 'error');
+
+                if (SupplierBalanceTransaction::query()->where('reference_id', $provider_booking_id)->doesntExist() && isset($http['data']['results']['bookingDetails']['status'])) {
+                    if ($supplier) {
+                        $validated = [
+                            'transaction_type' => SupplierAndBalanceConstant::TRANSACTION_USAGE,
+                            'reference_type' => SupplierAndBalanceConstant::REFERENCE_BOOKING,
+                            'amount' => $http['data']['results']['bookingDetails']['hotels']['hotel']['roomDetails']['netPrice'],
+                            'description' => 'Pemotongan saldo sebesar ' . $http['data']['results']['bookingDetails']['hotels']['hotel']['roomDetails']['netPrice'] . ' untuk pelunasan pesanan kamar ' . $http['data']['results']['bookingDetails']['hotels']['hotel']['roomDetails']['name'] . 'di hotel ' . $http['data']['results']['bookingDetails']['hotels']['hotel']['name'],
+                        ];
+                        FinanceSupplierController::balance($supplier, $validated);
+                    }
+                }
                 return ModelConstant::ORDER_STATUS_CONFIRMED;
             case 'RESERVED':
                 return ModelConstant::ORDER_STATUS_PROGRESS;
@@ -111,7 +140,7 @@ class MonitoringHotelProductAttributeOrderListener
 
         if ($dataCollectionStatus === 'success') {
             if (isset($http['data']['results']['status'])) {
-                $orderProductAttribute->order_status = $this->handleOrderStatusMg($http['data']['results']['status']);
+                $orderProductAttribute->order_status = $this->handleOrderStatusMg($orderProductAttribute->supplier, $http['data']['results']['status'], $http['data']['results']['providerBookingId']);
                 $orderProductAttribute->reference_id = $http['data']['results']['providerBookingId'];
                 if ($orderProductAttribute->save()) {
                     $orderProductAttribute->details->booking_status = $http['data']['results']['status'];
@@ -161,7 +190,7 @@ class MonitoringHotelProductAttributeOrderListener
 
         if ($dataCollectionStatus === 'success') {
             if (isset($http['data']['results']['bookingDetails']['status'])) {
-                $orderProductAttribute->order_status = $this->handleOrderStatusMg($http['data']['results']['bookingDetails']['status']);
+                $orderProductAttribute->order_status = $this->handleOrderStatusMg($orderProductAttribute->supplier, $http['data']['results']['bookingDetails']['status'], $http['data']['results']['bookingDetails']['mgBookingID']);
                 $orderProductAttribute->reference_id = $http['data']['results']['bookingDetails']['mgBookingID'];
                 if ($orderProductAttribute->save()) {
                     $orderProductAttribute->details->booking_status = $http['data']['results']['bookingDetails']['status'];
