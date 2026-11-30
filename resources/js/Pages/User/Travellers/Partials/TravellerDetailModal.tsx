@@ -108,30 +108,29 @@ export default function TravellerDetailModal({
 
             <div className="inset-0 p-3 sm:p-6 fixed z-[110] flex items-center justify-center">
                 <div
-                    ref={scrollRef}
-                    className="bg-white rounded-2xl shadow-2xl max-w-2xl relative max-h-[92vh] w-full overflow-y-auto"
+                    className="bg-white rounded-2xl shadow-2xl max-w-2xl relative flex max-h-[92vh] w-full flex-col overflow-hidden"
                     onClick={(e) => e.stopPropagation()}
                 >
-                    <button
-                        onClick={onClose}
-                        title="Close (Esc)"
-                        className="top-4 right-4 p-2 bg-black/20 hover:bg-black/40 text-white backdrop-blur-sm absolute z-20 rounded-full transition-all"
-                    >
-                        <X size={18} />
-                    </button>
+                    <div className="from-slate-900 via-slate-800 to-primary text-white p-6 relative shrink-0 overflow-hidden bg-gradient-to-br">
+                        <button
+                            onClick={onClose}
+                            title="Close (Esc)"
+                            className="top-4 right-4 p-2 bg-black/20 hover:bg-black/40 text-white backdrop-blur-sm absolute z-20 rounded-full transition-all"
+                        >
+                            <X size={10} />
+                        </button>
 
-                    <div className="from-slate-900 via-slate-800 to-primary text-white px-6 pt-7 pb-6 rounded-t-2xl relative overflow-hidden bg-gradient-to-br">
-                        <div className="-right-8 -bottom-10 pointer-events-none absolute opacity-10 select-none">
-                            <User size={180} />
+                        <div className="-right-8 -bottom-11 pointer-events-none absolute opacity-10 select-none">
+                            <User size={168} />
                         </div>
 
                         <div className="gap-4 relative z-10 flex items-center">
-                            <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border-white/20 text-xl font-black text-white shadow-inner flex shrink-0 items-center justify-center border">
+                            <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md border-white/20 text-sm font-black text-white shadow-inner flex shrink-0 items-center justify-center border">
                                 {initials}
                             </div>
                             <div className="min-w-0 pr-8 flex-1">
                                 <div className="gap-2 flex flex-wrap items-center">
-                                    <h2 className="text-xl sm:text-2xl font-black text-white leading-tight truncate">
+                                    <h2 className="text-sm sm:text-base font-black text-white leading-tight truncate">
                                         {fullName}
                                     </h2>
                                 </div>
@@ -144,15 +143,15 @@ export default function TravellerDetailModal({
                                         <Calendar size={11} />
                                         {formatDate(traveller.date_of_birth)}
                                     </span>
-                                    <span className="font-mono text-white/60 ml-auto text-[11px]">
-                                        ID: {traveller.index || traveller.id}
-                                    </span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="p-5 sm:p-6 space-y-5">
+                    <div
+                        ref={scrollRef}
+                        className="p-5 sm:p-6 space-y-5 flex-1 overflow-y-auto"
+                    >
                         <div className="sm:grid-cols-4 gap-2.5 grid grid-cols-2">
                             <div className="bg-slate-50 border-slate-200/70 rounded-xl px-3 py-2.5 border">
                                 <div className="gap-1.5 text-gray-400 mb-1 flex items-center">
@@ -434,35 +433,36 @@ export default function TravellerDetailModal({
                             </div>
                         )}
 
-                        <div className="from-primary/5 to-primary/10 border-primary/15 rounded-2xl px-5 py-4 border bg-gradient-to-br">
-                            <div className="gap-3 flex flex-wrap items-center justify-between">
-                                <div>
-                                    <span className="tracking-wider text-gray-400 font-bold block text-[11px] uppercase">
-                                        Traveller Management
-                                    </span>
-                                    <span className="text-sm font-bold text-gray-700 mt-0.5 block">
-                                        Data is verified & stored
-                                    </span>
-                                </div>
+                    </div>
 
-                                <div className="gap-2 flex items-center">
-                                    <button
-                                        type="button"
-                                        onClick={onClose}
-                                        className="rounded-xl border-gray-300 bg-white px-4 py-2 text-xs font-bold text-gray-700 shadow-sm hover:bg-gray-50 border transition-all active:scale-[0.98]"
-                                    >
-                                        Close
-                                    </button>
+                    <div className="from-primary/5 to-primary/10 border-slate-200 px-6 py-4 shrink-0 border-t bg-gradient-to-br">
+                        <div className="gap-3 flex flex-wrap items-center justify-between">
+                            <div>
+                                <span className="tracking-wider text-gray-400 font-bold block text-[11px] uppercase">
+                                    Traveller Management
+                                </span>
+                                <span className="text-sm font-bold text-gray-700 mt-0.5 block">
+                                    Data is verified & stored
+                                </span>
+                            </div>
 
-                                    <button
-                                        type="button"
-                                        onClick={handleEdit}
-                                        className="gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-primary-dark inline-flex items-center transition-all active:scale-[0.98]"
-                                    >
-                                        <Edit3 size={13} />
-                                        Edit Profile
-                                    </button>
-                                </div>
+                            <div className="gap-2 flex items-center">
+                                <button
+                                    type="button"
+                                    onClick={onClose}
+                                    className="rounded-xl border-gray-300 bg-white px-4 py-2 text-xs font-bold text-gray-700 shadow-sm hover:bg-gray-50 border transition-all active:scale-[0.98]"
+                                >
+                                    Close
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={handleEdit}
+                                    className="gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-primary-dark inline-flex items-center transition-all active:scale-[0.98]"
+                                >
+                                    <Edit3 size={13} />
+                                    Edit Profile
+                                </button>
                             </div>
                         </div>
                     </div>

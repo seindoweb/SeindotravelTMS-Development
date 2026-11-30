@@ -1,6 +1,6 @@
 import { formatRupiah } from '@/helpers';
 import { router } from '@inertiajs/react';
-import { Edit, Globe, Image as ImageIcon, X } from 'lucide-react';
+import { Edit, Globe, Tag, Ticket, X } from 'lucide-react';
 import React, { useState } from 'react';
 
 export interface ProductAttributeItem {
@@ -84,34 +84,50 @@ export default function VoucherDetailModal({
     const isPercentage = voucher.discount_type === 'percentage';
 
     return (
-        <div className="inset-0 p-4 bg-slate-900/50 backdrop-blur-sm fixed z-50 flex items-center justify-center">
+        <div className="inset-0 p-4 bg-black/60 backdrop-blur-sm fixed z-50 flex items-center justify-center">
             <div
-                className="max-w-xl bg-white rounded-xl shadow-xl border-slate-200 relative flex max-h-[90vh] w-full flex-col overflow-hidden border"
+                className="max-w-xl bg-white rounded-2xl shadow-2xl border-slate-200 relative flex max-h-[90vh] w-full flex-col overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
             >
-                <div className="px-6 py-4 bg-white border-slate-200 flex items-center justify-between border-b">
-                    <div>
-                        <div className="gap-2 flex items-center">
-                            <h3 className="text-base font-semibold text-slate-900">
-                                Voucher Details #{voucher.id}
-                            </h3>
-                            {voucher.index && (
-                                <span className="font-mono text-xs text-slate-400">
-                                    ({voucher.index})
-                                </span>
-                            )}
-                        </div>
-                        <p className="text-xs text-slate-500 mt-0.5">
-                            Complete promotional voucher configuration details.
-                        </p>
-                    </div>
+                <div className="from-slate-900 via-slate-800 to-primary text-white p-5 relative shrink-0 overflow-hidden bg-gradient-to-br">
                     <button
                         type="button"
                         onClick={onClose}
-                        className="p-1 text-slate-400 hover:text-slate-600 transition-colors"
+                        title="Close"
+                        className="top-4 right-4 p-2 bg-black/20 hover:bg-black/40 text-white backdrop-blur-sm absolute z-20 rounded-full transition-all"
                     >
-                        <X size={18} />
+                        <X size={10} />
                     </button>
+
+                    <div className="-right-8 -bottom-9 pointer-events-none absolute opacity-10 select-none">
+                        <Ticket size={160} />
+                    </div>
+
+                    <div className="gap-4 relative z-10 flex items-center">
+                        <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md border-white/20 text-white shadow-inner flex shrink-0 items-center justify-center border">
+                            <Ticket size={20} />
+                        </div>
+                        <div className="min-w-0 pr-8 flex-1">
+                            <div className="gap-2 flex flex-wrap items-center">
+                                <h2 className="text-sm sm:text-base font-black text-white leading-tight truncate">
+                                    Voucher Details #{voucher.id}
+                                </h2>
+                            </div>
+                            <div className="gap-2 mt-2 text-xs text-white/80 flex flex-wrap items-center">
+                                <span className="gap-1 bg-white/15 backdrop-blur-sm border-white/20 px-2.5 py-0.5 font-semibold text-white inline-flex items-center rounded-full border capitalize">
+                                    <Tag size={11} />
+                                    {voucher.product_attribute?.product ||
+                                        voucher.product_attribute?.attribute ||
+                                        'Voucher'}
+                                </span>
+                                <span className="gap-1 bg-white/15 backdrop-blur-sm border-white/20 px-2.5 py-0.5 font-medium text-white/90 inline-flex items-center rounded-full border capitalize">
+                                    {voucher.status === 'active'
+                                        ? 'Active'
+                                        : 'Draft'}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="p-6 space-y-5 flex-1 overflow-y-auto">
