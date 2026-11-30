@@ -47,18 +47,22 @@ Route::middleware(['auth', 'verified', 'has.role'])->group(function () {
         Route::prefix('flights')->name('flights.')->group(function () {
             Route::prefix('via')->name('via.')->group(function () {
                 Route::match(['get', 'post'], '/', [FlightsViaController::class, 'index'])->name('index');
-                Route::match(['get', 'post'], '/retrieve-data', [FlightsViaController::class, 'retrieveData'])->name('retrieveData');
                 Route::match(['get', 'post'], '/create', [FlightsViaController::class, 'create'])->name('create');
-                Route::match(['get', 'post'], '/store', [FlightsViaController::class, 'store'])->name('store');
+                Route::prefix('data')->group(function () {
+                    Route::match(['get', 'post'], '/data-list', [FlightsViaController::class, 'dataList'])->name('dataList');
+                    Route::match(['get', 'post'], '/data-store', [FlightsViaController::class, 'dataStore'])->name('dataStore');
+                });
             });
         });
 
         Route::prefix('hotels')->name('hotels.')->group(function () {
             Route::prefix('mg')->name('mg.')->group(function () {
                 Route::match(['get', 'post'], '/', [HotelsMgController::class, 'index'])->name('index');
-                Route::match(['get', 'post'], '/retrieve-data', [HotelsMgController::class, 'retrieveData'])->name('retrieveData');
                 Route::match(['get', 'post'], '/create', [HotelsMgController::class, 'create'])->name('create');
-                Route::match(['get', 'post'], '/store', [HotelsMgController::class, 'store'])->name('store');
+                Route::prefix('data')->group(function () {
+                    Route::match(['get', 'post'], '/data-list', [HotelsMgController::class, 'dataList'])->name('dataList');
+                    Route::match(['get', 'post'], '/data-store', [HotelsMgController::class, 'dataStore'])->name('dataStore');
+                });
             });
         });
     });
@@ -149,7 +153,7 @@ Route::middleware(['auth', 'verified', 'has.role'])->group(function () {
         Route::match(['get', 'post'], '/{voucher}/edit', [AllVouchersController::class, 'edit'])->name('edit');
 
         Route::prefix('/data')->group(function () {
-            Route::match(['post'], '/data-store', [AllVouchersController::class, 'dataStore'])->name('dataStore');
+            Route::match(['get', 'post'], '/data-store', [AllVouchersController::class, 'dataStore'])->name('dataStore');
             Route::match(['put', 'patch'], '/{voucher}/data-update', [AllVouchersController::class, 'dataUpdate'])->name('dataUpdate');
             Route::match(['delete'], '/{voucher}/data-destroy', [AllVouchersController::class, 'dataDestroy'])->name('dataDestroy');
 
@@ -162,15 +166,21 @@ Route::middleware(['auth', 'verified', 'has.role'])->group(function () {
     Route::prefix('user')->name('user.')->group(function () {
         Route::prefix('administrators')->name('administrators.')->group(function () {
             Route::match(['get', 'post'], '/', [AdministratorsController::class, 'index'])->name('index');
+            Route::prefix('data')->group(function () {
+                Route::match(['get', 'post'], '/data-list', [AdministratorsController::class, 'dataList'])->name('dataList');
+                Route::match(['get', 'post'], '/data-role', [AdministratorsController::class, 'dataRole'])->name('dataRole');
+                Route::match(['get', 'post'], '/data-store', [AdministratorsController::class, 'dataStore'])->name('dataStore');
+                Route::match(['get', 'post'], '/data-details', [AdministratorsController::class, 'dataDetails'])->name('dataDetails');
+            });
         });
 
         Route::prefix('customers')->name('customers.')->group(function () {
             Route::match(['get', 'post'], '/', [CustomersController::class, 'index'])->name('index');
+            Route::match(['get', 'post'], '/{tracking_code}', [CustomersController::class, 'show'])->name('show');
             Route::prefix('data')->group(function () {
                 Route::match(['get', 'post'], '/data-list', [CustomersController::class, 'dataList'])->name('dataList');
                 Route::match(['get', 'post'], '/data-details', [CustomersController::class, 'dataDetails'])->name('dataDetails');
             });
-            Route::match(['get', 'post'], '/{tracking_code}', [CustomersController::class, 'show'])->name('show');
         });
 
         Route::prefix('travellers')->name('travellers.')->group(function () {
@@ -212,5 +222,5 @@ Route::get('/test', function () {
     }
 });
 
-require __DIR__.'/auth.php';
-require __DIR__.'/locale.php';
+require __DIR__ . '/auth.php';
+require __DIR__ . '/locale.php';

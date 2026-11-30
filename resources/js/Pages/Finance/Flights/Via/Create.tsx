@@ -28,7 +28,7 @@ export default function Create({ supplier, balance }: ViaCreateProps) {
                         Flights
                     </span>
                     <ChevronRight
-                        size={14}           
+                        size={14}
                         className="sm:block hidden text-[#CBD5E1]"
                     />
                     <span className="text-sm font-bold text-primary truncate">
@@ -46,11 +46,11 @@ export default function Create({ supplier, balance }: ViaCreateProps) {
         >
             <Head title="New Transaction - Via.com (Flights)" />
 
-            <div className="py-8 px-4 sm:px-6 lg:px-8">
+            <div className="px-4 py-8 sm:px-6 lg:px-8">
                 <CreateSupplierTransactionForm
                     supplier={supplier}
                     balance={balance}
-                    storeUrl={route('finance.flights.via.store')}
+                    storeUrl={route('finance.flights.via.dataStore')}
                     backUrl={route('finance.flights.via.index')}
                     supplierTitle="Via.com"
                     categoryTitle="Flights"

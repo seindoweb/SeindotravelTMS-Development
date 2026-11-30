@@ -50,14 +50,14 @@ export default function Index({
         >
             <Head title="Finances - MG Bedbank (Hotels)" />
 
-            <div className="py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div className="px-4 py-6 sm:px-6 lg:px-8 max-w-7xl mx-auto">
                 <SupplierTransactionTable
                     supplier={supplier}
                     balance={balance}
                     transactions={transactions}
                     createUrl={route('finance.hotels.mg.create')}
                     indexUrl={route('finance.hotels.mg.index')}
-                    retrieveUrl={route('finance.hotels.mg.retrieveData')}
+                    retrieveUrl={route('finance.hotels.mg.dataList')}
                     supplierTitle="MG Bedbank"
                     categoryTitle="Hotels"
                     filters={filters}

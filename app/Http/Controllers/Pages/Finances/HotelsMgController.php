@@ -28,7 +28,13 @@ class HotelsMgController extends Controller
         ]);
     }
 
-    public function retrieveData(Request $request)
+    /**
+     * dataList
+     *
+     * @param Request $request
+     * @return void
+     */
+    public function dataList(Request $request)
     {
         $search = $request->input('search');
         $transactionType = $request->input('transaction_type');
@@ -42,7 +48,7 @@ class HotelsMgController extends Controller
                         ->orWhere('reference_id', 'like', "%{$search}%");
                 });
             })
-            ->when($transactionType, fn ($q, $type) => $q->where('transaction_type', $type))
+            ->when($transactionType, fn($q, $type) => $q->where('transaction_type', $type))
             ->with(['creator'])
             ->latest('transaction_date')
             ->latest('id')
@@ -67,9 +73,12 @@ class HotelsMgController extends Controller
     }
 
     /**
-     * store
+     * dataStore
+     *
+     * @param Request $request
+     * @return RedirectResponse
      */
-    public function store(Request $request): RedirectResponse
+    public function dataStore(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'transaction_type' => ['required', 'string'],

@@ -31,7 +31,13 @@ class FlightsViaController extends Controller
         ]);
     }
 
-    public function retrieveData(Request $request)
+    /**
+     * dataList
+     *
+     * @param Request $request
+     * @return void
+     */
+    public function dataList(Request $request)
     {
         $search = $request->input('search');
         $transactionType = $request->input('transaction_type');
@@ -73,13 +79,14 @@ class FlightsViaController extends Controller
     }
 
 
+
     /**
-     * storeData
+     * dataStore
      *
      * @param Request $request
      * @return RedirectResponse
      */
-    public function store(Request $request): RedirectResponse
+    public function dataStore(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'transaction_type' => ['required', 'string'],

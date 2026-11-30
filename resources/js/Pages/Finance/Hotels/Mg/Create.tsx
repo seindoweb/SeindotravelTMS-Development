@@ -46,11 +46,11 @@ export default function Create({ supplier, balance }: MgCreateProps) {
         >
             <Head title="New Transaction - MG Bedbank (Hotels)" />
 
-            <div className="py-8 px-4 sm:px-6Olg:px-8">
+            <div className="px-4 py-8 sm:px-6Olg:px-8">
                 <CreateSupplierTransactionForm
                     supplier={supplier}
                     balance={balance}
-                    storeUrl={route('finance.hotels.mg.store')}
+                    storeUrl={route('finance.hotels.mg.dataStore')}
                     backUrl={route('finance.hotels.mg.index')}
                     supplierTitle="MG Bedbank"
                     categoryTitle="Hotels"

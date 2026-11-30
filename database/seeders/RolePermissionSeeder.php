@@ -48,19 +48,22 @@ class RolePermissionSeeder extends Seeder
         // Executive
         Role::findByName('executive')
             ->syncPermissions([
-                'view',
+                $permissions
             ]);
 
         // Admin
         Role::findByName('admin')
-            ->syncPermissions($permissions);
+            ->syncPermissions([
+                'view',
+                'create',
+                'edit',
+            ]);
 
         // Reservation
         Role::findByName('reservation')
             ->syncPermissions([
                 'view',
                 'create',
-                'edit',
             ]);
 
         $users = [
