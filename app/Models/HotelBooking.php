@@ -9,10 +9,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Crypt;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
-use Illuminate\Support\Carbon;
 use Throwable;
 
 class HotelBooking extends Model
@@ -25,6 +25,18 @@ class HotelBooking extends Model
      * @var array<string>|bool
      */
     protected $guarded = [];
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'ssr' => 'array',
+        ];
+    }
 
     /**
      * The accessors to append to the model's array form.
@@ -46,7 +58,7 @@ class HotelBooking extends Model
     public function getTotalNightsAttribute()
     {
         if (empty($this->check_in) || empty($this->check_out)) {
-            return "n/a";
+            return 'n/a';
         }
 
         try {
@@ -55,7 +67,7 @@ class HotelBooking extends Model
 
             // If the checkout time is earlier than the check-in time (reversed), it is still considered invalid (0).
             if ($end->lt($start)) {
-                return "n/a";
+                return 'n/a';
             }
 
             // If the dates are the same, count it as 1 night
@@ -65,7 +77,7 @@ class HotelBooking extends Model
 
             return (int) $start->diffInDays($end);
         } catch (Throwable $e) {
-            return "n/a";
+            return 'n/a';
         }
     }
 

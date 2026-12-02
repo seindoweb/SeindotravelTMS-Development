@@ -579,10 +579,13 @@ export default function Guest(props: GuestPageProps) {
                 },
             };
 
+            console.log('payload booking room:', payload)
             const res = await hotelMicroserviceApi.post(
                 '/booking-room',
                 payload,
             );
+
+            console.log('resp booking room:', res)
 
             const responseData = res.data;
 
@@ -607,11 +610,15 @@ export default function Guest(props: GuestPageProps) {
 
             setShowConfirmModal(false);
 
-            router.visit(
+            router.post(
                 route('hotel.bookings.create', {
                     session_id: responseSessionId,
                     customer_tracking_code: trackingCode,
                 }),
+                {
+                    ssr: specialRequests.length > 0 ? specialRequests : null,
+                    message: customRequestNote.trim() || null,
+                },
             );
         } catch (err: any) {
             console.error('Booking Room Error:', err);

@@ -106,7 +106,7 @@ class HotelBookingController extends Controller
      *
      * @return void
      */
-    public function create(string $session_id, string $customer_tracking_code)
+    public function create(Request $request, string $session_id, string $customer_tracking_code)
     {
         $usr = User::where('tracking_code', $customer_tracking_code)->first();
         $res = BookingPreview::getBookingPreview($session_id);
@@ -117,8 +117,19 @@ class HotelBookingController extends Controller
             return redirect()->route('hotel.orders.orderDetails', helperReplaceSeparator($h_book->orderProductAttribute->code));
         }
 
+        $rawSsr = $request->input('ssr');
+        $ssr = is_array($rawSsr) && count($rawSsr) > 0
+            ? array_values(array_filter(array_map('trim', $rawSsr), fn ($item) => $item !== ''))
+            : null;
+        if (empty($ssr)) {
+            $ssr = null;
+        }
+
+        $rawMessage = trim((string) $request->input('message', ''));
+        $message = $rawMessage !== '' ? $rawMessage : null;
+
         if ($res['results'] != null) {
-            DB::transaction(function () use ($att, $res, $usr, &$h_book) {
+            DB::transaction(function () use ($att, $res, $usr, $ssr, $message, &$h_book) {
                 $order = new Order;
 
                 $order->user_id = $usr->id;
@@ -164,6 +175,8 @@ class HotelBookingController extends Controller
                         $h_book->check_in = $res['params']['checkIn'];
                         $h_book->check_out = $res['params']['checkOut'];
                         $h_book->pic_guest_nationality = $res['params']['rooms']['picGuestNationality'];
+                        $h_book->ssr = $ssr;
+                        $h_book->message = $message;
 
                         if ($h_book->save()) {
                             $h_book_det = new HotelBookingDetails;
