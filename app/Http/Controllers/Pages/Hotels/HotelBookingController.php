@@ -119,17 +119,14 @@ class HotelBookingController extends Controller
 
         $rawSsr = $request->input('ssr');
         $ssr = is_array($rawSsr) && count($rawSsr) > 0
-            ? array_values(array_filter(array_map('trim', $rawSsr), fn ($item) => $item !== ''))
+            ? array_values(array_filter(array_map('trim', $rawSsr), fn($item) => $item !== ''))
             : null;
         if (empty($ssr)) {
             $ssr = null;
         }
 
-        $rawMessage = trim((string) $request->input('message', ''));
-        $message = $rawMessage !== '' ? $rawMessage : null;
-
         if ($res['results'] != null) {
-            DB::transaction(function () use ($att, $res, $usr, $ssr, $message, &$h_book) {
+            DB::transaction(function () use ($att, $res, $usr, $ssr, &$h_book) {
                 $order = new Order;
 
                 $order->user_id = $usr->id;
@@ -176,7 +173,6 @@ class HotelBookingController extends Controller
                         $h_book->check_out = $res['params']['checkOut'];
                         $h_book->pic_guest_nationality = $res['params']['rooms']['picGuestNationality'];
                         $h_book->ssr = $ssr;
-                        $h_book->message = $message;
 
                         if ($h_book->save()) {
                             $h_book_det = new HotelBookingDetails;
@@ -213,7 +209,7 @@ class HotelBookingController extends Controller
                                 $roomDet->markup_price_per_night = (int) $res['results']['roomDetails']['markupPricePerNight'];
                                 $roomDet->selling_price = (int) $res['results']['roomDetails']['sellingPrice'];
                                 $roomDet->selling_price_per_night = (int) $res['results']['roomDetails']['sellingPricePerNight'];
-                                $roomDet->message = $res['params']['specialRequest'];
+                                $roomDet->message = $res['results']['roomDetails']['message'];
 
                                 if ($roomDet->save()) {
                                     foreach ($res['results']['roomDetails']['rooms']['room'] ?: [] as $rr) {

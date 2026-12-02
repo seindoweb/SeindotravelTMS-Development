@@ -22,8 +22,7 @@ return new class extends Migration
             $table->date('check_in');
             $table->date('check_out');
             $table->string('pic_guest_nationality', 8)->comment('nationality');
-            $table->json('ssr')->nullable();
-            $table->text('message')->nullable();
+            $table->text('ssr')->nullable();
             $table->timestamps();
             $table->foreignId('created_by')->nullable()->constrained('users')->cascadeOnUpdate()->nullOnDelete();
             $table->foreignId('updated_by')->nullable()->constrained('users')->cascadeOnUpdate()->nullOnDelete();
