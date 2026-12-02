@@ -166,11 +166,16 @@ Route::middleware(['auth', 'verified', 'has.role'])->group(function () {
     Route::prefix('user')->name('user.')->group(function () {
         Route::prefix('administrators')->name('administrators.')->group(function () {
             Route::match(['get', 'post'], '/', [AdministratorsController::class, 'index'])->name('index');
+            Route::match(['get', 'post'], '/create', [AdministratorsController::class, 'create'])->name('create');
+            Route::match(['get', 'post'], '/{key}/edit', [AdministratorsController::class, 'edit'])->name('edit');
             Route::prefix('data')->group(function () {
                 Route::match(['get', 'post'], '/data-list', [AdministratorsController::class, 'dataList'])->name('dataList');
                 Route::match(['get', 'post'], '/data-role', [AdministratorsController::class, 'dataRole'])->name('dataRole');
+                Route::match(['get', 'post'], '/search-customers', [AdministratorsController::class, 'searchCustomers'])->name('searchCustomers');
                 Route::match(['get', 'post'], '/data-store', [AdministratorsController::class, 'dataStore'])->name('dataStore');
+                Route::match(['put', 'patch', 'post'], '/data-update', [AdministratorsController::class, 'dataUpdate'])->name('dataUpdate');
                 Route::match(['get', 'post'], '/data-details', [AdministratorsController::class, 'dataDetails'])->name('dataDetails');
+                Route::match(['delete'], '/{key}/delete-all-roles', [AdministratorsController::class, 'deleteAllRoles'])->name('deleteAllRoles');
             });
         });
 
@@ -222,5 +227,5 @@ Route::get('/test', function () {
     }
 });
 
-require __DIR__ . '/auth.php';
-require __DIR__ . '/locale.php';
+require __DIR__.'/auth.php';
+require __DIR__.'/locale.php';

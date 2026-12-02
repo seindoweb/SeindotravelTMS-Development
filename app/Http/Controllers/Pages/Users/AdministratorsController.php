@@ -5,43 +5,70 @@ namespace App\Http\Controllers\Pages\Users;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\Systems\TriadIdMask;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
 use Illuminate\Support\Facades\DB;
-use Spatie\Permission\Models\Role;
 use Illuminate\Validation\ValidationException;
+use Inertia\Inertia;
+use Inertia\Response;
+use Spatie\Permission\Models\Role;
 use Throwable;
 
 class AdministratorsController extends Controller
 {
     /**
-     * index
-     *
-     * @return void
+     * Display the administrators listing page.
      */
-    public function index()
+    public function index(): Response
     {
         return Inertia::render('User/Administrators/Index');
     }
 
     /**
-     * dataList
-     *
-     * @param Request $request
-     * @return void
+     * Display the create administrator form.
      */
-    public function dataList(Request $request)
+    public function create(): Response
+    {
+        return Inertia::render('User/Administrators/Create');
+    }
+
+    /**
+     * Display the edit administrator form.
+     */
+    public function edit(string $key): Response
+    {
+        $id = TriadIdMask::decode($key);
+
+        if (! $id) {
+            abort(404);
+        }
+
+        $administrator = User::with(['roles.permissions', 'countries', 'states', 'cities'])
+            ->findOrFail($id);
+
+        return Inertia::render('User/Administrators/Edit', [
+            'administrator' => $administrator,
+        ]);
+    }
+
+    /**
+     * Retrieve paginated list of administrators (users who have roles).
+     */
+    public function dataList(Request $request): JsonResponse
     {
         try {
             $search = $request->input('search');
             $admins = User::has('roles')
-                ->with('roles')
+                ->with(['roles.permissions'])
                 ->when($search, function ($query, $search) {
                     $query->where(function ($q) use ($search) {
-                        $q->where('name', 'like', "%{$search}%")
-                            ->orWhere('email', 'like', "%{$search}%");
+                        $q->where('full_name', 'like', "%{$search}%")
+                            ->orWhere('email', 'like', "%{$search}%")
+                            ->orWhere('tracking_code', 'like', "%{$search}%");
                     });
                 })
+                ->orderBy('id', 'asc')
                 ->paginate(10)
                 ->withQueryString();
 
@@ -55,7 +82,6 @@ class AdministratorsController extends Controller
                 'errors' => $e->errors(),
             ], 422);
         } catch (Throwable $e) {
-            // Fallback jika terjadi error lain di server/database
             return response()->json([
                 'status' => 'error',
                 'error' => config('app.debug') ? $e->getMessage() : null,
@@ -64,29 +90,48 @@ class AdministratorsController extends Controller
     }
 
     /**
-     * dataRole
-     *
-     * @param Request $request
-     * @return void
+     * Retrieve static list of available roles with permissions.
      */
-    public function dataRole(Request $request)
+    public function dataRole(Request $request): JsonResponse
     {
-        $roles = Role::get();
+        $roles = Role::with('permissions')
+            ->where('guard_name', 'web')
+            ->orderBy('id', 'asc')
+            ->get();
 
         return response()->json($roles);
     }
 
     /**
-     * dataStore
-     *
-     * @param Request $request
-     * @return void
+     * Search existing customers by email or full name for administrator assignment.
      */
-    public function dataStore(Request $request)
+    public function searchCustomers(Request $request): JsonResponse
+    {
+        $search = trim((string) $request->query('search', ''));
+
+        $customers = User::query()
+            ->with(['roles:id,name', 'countries:id,name', 'states:id,name', 'cities:id,name'])
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('email', 'like', "%{$search}%")
+                        ->orWhere('full_name', 'like', "%{$search}%");
+                });
+            })
+            ->orderBy('full_name', 'asc')
+            ->limit(15)
+            ->get();
+
+        return response()->json($customers);
+    }
+
+    /**
+     * Assign roles to an existing customer (create administrator).
+     */
+    public function dataStore(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'email' => ['required', 'email', 'unique:users,email'],
-            'roles' => ['array'],
+            'email' => ['required', 'email', 'exists:users,email'],
+            'roles' => ['required', 'array', 'min:1'],
             'roles.*' => ['required', 'exists:roles,id'],
         ]);
 
@@ -102,72 +147,105 @@ class AdministratorsController extends Controller
 
         return redirect()
             ->route('user.administrators.index')
-            ->with('success', 'Transaction payload received successfully!');
+            ->with('success', 'Administrator roles assigned successfully!');
     }
 
-    public function dataUpdate(Request $request)
+    /**
+     * Update roles for an existing administrator.
+     */
+    public function dataUpdate(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'email' => ['required', 'email', 'unique:users,email'],
-            'roles' => ['array'],
+            'email' => ['required', 'email', 'exists:users,email'],
+            'roles' => ['nullable', 'array'],
             'roles.*' => ['required', 'exists:roles,id'],
         ]);
 
         DB::transaction(function () use ($validated) {
             $user = User::query()->where('email', $validated['email'])->firstOrFail();
 
-            // Ambil role sesuai guard 'web' (jika roles kosong/tidak dicentang semua, otomatis jadi array kosong)
             $roles = Role::whereIn('id', $validated['roles'] ?? [])
                 ->where('guard_name', 'web')
                 ->get();
 
-            // Sinkronkan role baru (menghapus role lama yang tidak dipilih)
             $user->syncRoles($roles);
         });
 
         return redirect()
             ->route('user.administrators.index')
-            ->with('success', 'User roles updated successfully!');
+            ->with('success', 'Administrator roles updated successfully!');
     }
 
     /**
-     * dataDetails
-     *
-     * @param Request $request
-     * @return void
+     * Retrieve full administrator details by masked key.
      */
-    public function dataDetails(Request $request)
+    public function dataDetails(Request $request): JsonResponse
     {
         try {
             $validated = $request->validate([
-                'key' => ['required', 'string',  function ($attribute, $value, $fail) {
+                'key' => ['required', 'string', function ($attribute, $value, $fail) {
                     $id = TriadIdMask::decode($value);
 
-                    // Jika gagal decode (hasilnya null/false/kosong) atau ID tidak ada di tabel users
-                    if (!$id || !User::where('id', $id)->exists()) {
+                    if (! $id || ! User::where('id', $id)->exists()) {
                         $fail('The key user is invalid or could not be found.');
                     }
                 }],
             ]);
 
-            $user = User::findOrFail(TriadIdMask::decode($validated['key']));
+            $user = User::with(['roles.permissions', 'countries', 'states', 'cities', 'upline'])
+                ->findOrFail(TriadIdMask::decode($validated['key']));
 
             return response()->json([
                 'status' => 'success',
                 'results' => $user,
             ], 200);
         } catch (ValidationException $e) {
-            // Mengembalikan error validasi (termasuk error dari TriadIdMask) sebagai JSON 422
             return response()->json([
                 'status' => 'error',
                 'errors' => $e->errors(),
             ], 422);
         } catch (Throwable $e) {
-            // Fallback jika terjadi error lain di server/database
             return response()->json([
                 'status' => 'error',
                 'error' => config('app.debug') ? $e->getMessage() : null,
             ], 500);
         }
+    }
+
+    /**
+     * Remove all roles from the administrator without deleting the user account.
+     */
+    public function deleteAllRoles(Request $request, string $key): JsonResponse|RedirectResponse
+    {
+        $id = TriadIdMask::decode($key);
+
+        if (! $id) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'The key user is invalid or could not be found.',
+            ], 422);
+        }
+
+        $user = User::find($id);
+
+        if (! $user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'User could not be found.',
+            ], 404);
+        }
+
+        $user->syncRoles([]);
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'status' => 'success',
+                'message' => 'All user roles removed successfully.',
+            ]);
+        }
+
+        return redirect()
+            ->route('user.administrators.index')
+            ->with('success', 'All user roles removed successfully.');
     }
 }

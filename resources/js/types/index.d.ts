@@ -135,6 +135,19 @@ export interface SubregionProps {
     regions?: RegionProps | null;
 }
 
+export interface PermissionProps {
+    id: number;
+    name: string;
+    guard_name: string;
+}
+
+export interface RoleProps {
+    id: number;
+    name: string;
+    guard_name: string;
+    permissions?: PermissionProps[];
+}
+
 export interface UserProps {
     id?: number;
     index: string;
@@ -188,6 +201,7 @@ export interface UserProps {
 
     upline?: UserProps;
     user_credits?: UserCreditProps | null;
+    roles?: RoleProps[];
     created_by?: number;
     updated_by?: number;
 
