@@ -9,6 +9,7 @@ import {
     CreditCard,
     Hotel,
     MapPin,
+    MessageSquare,
     PhoneCall,
     Printer,
     ShieldAlert,
@@ -91,20 +92,38 @@ export default function HotelOrdersDetail({
             return acc + adults + childs;
         }, 0) || 1;
 
-    const ssrList: string[] = Array.isArray(hotelBooking?.ssr)
-        ? hotelBooking.ssr.filter(
-              (item: unknown): item is string =>
-                  typeof item === 'string' && item.trim() !== '',
-          )
-        : [];
+    const rawSsr = hotelBooking?.ssr;
+    const ssrItems: string[] = (() => {
+        if (Array.isArray(rawSsr)) {
+            return rawSsr
+                .filter(
+                    (item: unknown): item is string =>
+                        typeof item === 'string' && item.trim() !== '',
+                )
+                .map((item) => item.trim());
+        }
+        if (typeof rawSsr === 'string') {
+            const trimmed = rawSsr.trim();
+            if (!trimmed || trimmed === '0') return [];
+            return trimmed
+                .split(',')
+                .map((item) => item.trim())
+                .filter(Boolean);
+        }
+        return [];
+    })();
 
-    const specialRequestNote: string | null =
-        typeof hotelBooking?.message === 'string' &&
-        hotelBooking.message.trim() !== ''
-            ? hotelBooking.message.trim()
-            : null;
-
-    const hasSpecialRequest = ssrList.length > 0 || Boolean(specialRequestNote);
+    const roomMessages: string[] = Array.from(
+        new Set(
+            roomDetails
+                .map((detail: any) =>
+                    typeof detail?.message === 'string'
+                        ? detail.message.trim()
+                        : '',
+                )
+                .filter(Boolean),
+        ),
+    );
 
     const leadGuestNationality =
         hotelBooking?.pic_guest_nationality || customer?.nationality || 'ID';
@@ -626,37 +645,42 @@ export default function HotelOrdersDetail({
                                     <h4 className="gap-2 mb-3 text-xs font-bold tracking-wider text-slate-700 flex items-center uppercase">
                                         <Archive size={14} /> Special Requests
                                     </h4>
-                                    {!hasSpecialRequest ? (
+                                    {ssrItems.length === 0 ? (
                                         <p className="text-sm font-medium leading-relaxed text-slate-500">
                                             No special requests
                                         </p>
                                     ) : (
-                                        <div className="space-y-3">
-                                            {ssrList.length > 0 && (
-                                                <div className="gap-2 flex flex-wrap">
-                                                    {ssrList.map(
-                                                        (req, idx) => (
-                                                            <span
-                                                                key={idx}
-                                                                className="px-3 py-1 text-xs font-semibold bg-white text-primary border-slate-200 rounded-xl shadow-2xs inline-flex items-center border"
-                                                            >
-                                                                {req}
-                                                            </span>
-                                                        ),
-                                                    )}
-                                                </div>
-                                            )}
+                                        <div className="gap-2 flex flex-wrap">
+                                            {ssrItems.map((req, idx) => (
+                                                <span
+                                                    key={idx}
+                                                    className="px-3 py-1 text-xs font-semibold bg-white text-primary border-slate-200 rounded-xl shadow-2xs inline-flex items-center border"
+                                                >
+                                                    {req}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
 
-                                            {specialRequestNote && (
-                                                <div className="p-3 bg-white border-slate-200/80 rounded-xl border">
-                                                    <span className="tracking-wider text-slate-400 font-bold mb-1 block text-[10px] uppercase">
-                                                        Additional Notes
-                                                    </span>
-                                                    <p className="text-sm font-medium leading-relaxed text-slate-700 whitespace-pre-line">
-                                                        {specialRequestNote}
-                                                    </p>
-                                                </div>
-                                            )}
+                                <div className="p-5 shadow-sm bg-slate-50 border-slate-200 rounded-2xl border">
+                                    <h4 className="gap-2 mb-3 text-xs font-bold tracking-wider text-slate-700 flex items-center uppercase">
+                                        <MessageSquare size={14} /> Room Message
+                                    </h4>
+                                    {roomMessages.length === 0 ? (
+                                        <p className="text-sm font-medium leading-relaxed text-slate-500">
+                                            No room message
+                                        </p>
+                                    ) : (
+                                        <div className="space-y-2">
+                                            {roomMessages.map((msg, idx) => (
+                                                <p
+                                                    key={idx}
+                                                    className="p-3 bg-white border-slate-200/80 rounded-xl text-sm font-medium leading-relaxed text-slate-700 whitespace-pre-line border"
+                                                >
+                                                    {msg}
+                                                </p>
+                                            ))}
                                         </div>
                                     )}
                                 </div>

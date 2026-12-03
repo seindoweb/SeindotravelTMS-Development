@@ -80,8 +80,10 @@ class HotelOrderController extends Controller
 
         $orders->through(function ($item) {
             $item->setRelation('details', $item->details);
+
             return $item;
         });
+
         return Inertia::render('Hotel/Orders/List', [
             'orders' => $orders,
             'filters' => [
@@ -263,7 +265,7 @@ class HotelOrderController extends Controller
                     'salutation' => $salutation,
                     'first_name' => $pax->first_name ?? '',
                     'last_name' => $pax->last_name ?? '',
-                    'full_name' => trim(($salutation ? $salutation . ' ' : '') . ($pax->first_name ?? '') . ' ' . ($pax->last_name ?? '')),
+                    'full_name' => trim(($salutation ? $salutation.' ' : '').($pax->first_name ?? '').' '.($pax->last_name ?? '')),
                     'age' => $pax->age ?? null,
                     'is_lead' => ($index === 0 && $paxIndex === 0),
                 ];
@@ -296,7 +298,7 @@ class HotelOrderController extends Controller
         // Logo
         $logoPath = public_path('assets/images/logo.png');
         $logoBase64 = file_exists($logoPath)
-            ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath))
+            ? 'data:image/png;base64,'.base64_encode(file_get_contents($logoPath))
             : asset('assets/images/logo.png');
 
         $paymentMethod = match ($order?->type_of_payment) {
@@ -369,7 +371,7 @@ class HotelOrderController extends Controller
             'customer' => [
                 'full_name' => $customer?->full_name ?? 'Guest Customer',
                 'email' => $customer?->email ?? '-',
-                'phone' => trim(($customer?->dial_code ?? '+62') . ' ' . ($customer?->phone_number ?? '-')),
+                'phone' => trim(($customer?->dial_code ?? '+62').' '.($customer?->phone_number ?? '-')),
                 'lead_guest' => $leadGuest,
             ],
             'hotel' => [
@@ -395,7 +397,12 @@ class HotelOrderController extends Controller
                 'total_guests' => max(1, $totalAdults + $totalChildren),
                 'total_adults' => $totalAdults ?: 1,
                 'total_children' => $totalChildren,
-                'special_requests' => $hotelBooking?->special_requests ?: 'Tidak ada permintaan khusus.',
+                'ssr' => ($hotelBooking?->ssr && trim((string) $hotelBooking->ssr) !== '0')
+                    ? trim((string) $hotelBooking->ssr)
+                    : null,
+                'ssr_items' => ($hotelBooking?->ssr && trim((string) $hotelBooking->ssr) !== '0')
+                    ? array_values(array_filter(array_map('trim', explode(',', (string) $hotelBooking->ssr)), fn ($item) => $item !== ''))
+                    : [],
             ],
             'rooms' => $roomList,
             'paxes' => $allPaxes,
@@ -405,16 +412,12 @@ class HotelOrderController extends Controller
                 'discount' => (float) ($order?->discount_amount ?? 0),
                 'tax' => (float) ($order?->tax_amount ?? 0),
                 'total' => (float) ($order?->total_amount ?? 0),
-                'formatted_subtotal' => 'Rp ' . number_format((float) ($order?->subtotal_amount ?? 0), 0, ',', '.'),
-                'formatted_discount' => 'Rp ' . number_format((float) ($order?->discount_amount ?? 0), 0, ',', '.'),
-                'formatted_tax' => 'Rp ' . number_format((float) ($order?->tax_amount ?? 0), 0, ',', '.'),
-                'formatted_total' => 'Rp ' . number_format((float) ($order?->total_amount ?? 0), 0, ',', '.'),
+                'formatted_subtotal' => 'Rp '.number_format((float) ($order?->subtotal_amount ?? 0), 0, ',', '.'),
+                'formatted_discount' => 'Rp '.number_format((float) ($order?->discount_amount ?? 0), 0, ',', '.'),
+                'formatted_tax' => 'Rp '.number_format((float) ($order?->tax_amount ?? 0), 0, ',', '.'),
+                'formatted_total' => 'Rp '.number_format((float) ($order?->total_amount ?? 0), 0, ',', '.'),
             ],
             'terms' => [
-                'Tunjukkan E-Voucher ini beserta kartu identitas berfoto resmi (KTP / Paspor) yang masih berlaku saat proses check-in di resepsionis hotel.',
-                'Waktu standar check-in mulai pukul 14:00 waktu setempat dan waktu check-out maksimal pukul 12:00 waktu setempat.',
-                'Pihak hotel berhak meminta uang deposit jaminan (tunai atau kartu kredit) pada saat check-in untuk keperluan biaya insidental yang dapat dikembalikan saat check-out.',
-                'Permintaan khusus (seperti tipe kasur, lantai bebas rokok, connecting room, atau early check-in) tergantung ketersediaan pada saat kedatangan hotel dan tidak dapat dijamin.',
                 'Jika Anda memerlukan bantuan mendesak atau mengalami kendala saat check-in di hotel, segera hubungi tim Customer Support Seindo Travel 24/7 di +62 812-1010-3588.',
             ],
         ];

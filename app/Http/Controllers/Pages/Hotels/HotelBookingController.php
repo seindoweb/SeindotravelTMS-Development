@@ -118,11 +118,12 @@ class HotelBookingController extends Controller
         }
 
         $rawSsr = $request->input('ssr');
-        $ssr = is_array($rawSsr) && count($rawSsr) > 0
-            ? array_values(array_filter(array_map('trim', $rawSsr), fn($item) => $item !== ''))
-            : null;
-        if (empty($ssr)) {
-            $ssr = null;
+        if (is_array($rawSsr)) {
+            $filtered = array_values(array_filter(array_map('trim', $rawSsr), fn ($item) => $item !== ''));
+            $ssr = count($filtered) > 0 ? implode(', ', $filtered) : null;
+        } else {
+            $trimmed = trim((string) ($rawSsr ?? ''));
+            $ssr = $trimmed !== '' ? $trimmed : null;
         }
 
         if ($res['results'] != null) {

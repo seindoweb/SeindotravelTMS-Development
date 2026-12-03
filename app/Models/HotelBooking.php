@@ -27,18 +27,6 @@ class HotelBooking extends Model
     protected $guarded = [];
 
     /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'ssr' => 'array',
-        ];
-    }
-
-    /**
      * The accessors to append to the model's array form.
      *
      * @var array

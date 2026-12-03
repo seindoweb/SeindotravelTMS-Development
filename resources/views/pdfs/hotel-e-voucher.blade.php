@@ -499,6 +499,42 @@
             margin-bottom: 0;
         }
 
+        .ssr-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+
+        .ssr-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            color: #1e293b;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            padding: 2px 7px;
+        }
+
+        .ssr-empty {
+            font-size: 11px;
+            color: #64748b;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .card-instructions-divider {
+            border-top: 1px solid #e2e8f0;
+            margin: 10px 0;
+        }
+
+        .card-instructions-text {
+            font-size: 11px;
+            color: #475569;
+            line-height: 1.55;
+        }
+
         .card-payment {
             border: 1px solid #e2e8f0;
             border-radius: 4px;
@@ -790,12 +826,23 @@
 
             <div class="lower-grid">
                 <div class="card-instructions">
+                    <div class="card-instructions-title">Permintaan Khusus (Special Request)</div>
+                    @if(!empty($data['hotel']['ssr_items']))
+                        <div class="ssr-list">
+                            @foreach ($data['hotel']['ssr_items'] as $ssrItem)
+                                <span class="ssr-tag">{{ $ssrItem }}</span>
+                            @endforeach
+                        </div>
+                    @else
+                        <div class="ssr-empty">Tidak ada permintaan khusus.</div>
+                    @endif
+
+                    <div class="card-instructions-divider"></div>
+
                     <div class="card-instructions-title">Petunjuk Penting Check-In</div>
-                    <ol class="card-instructions-list">
-                        @foreach ($data['terms'] as $term)
-                            <li>{{ $term }}</li>
-                        @endforeach
-                    </ol>
+                    @foreach ($data['terms'] as $term)
+                        <p class="card-instructions-text">{{ $term }}</p>
+                    @endforeach
                 </div>
 
                 <div class="card-payment">
