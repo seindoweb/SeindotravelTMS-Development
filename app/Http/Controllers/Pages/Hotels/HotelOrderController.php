@@ -245,6 +245,13 @@ class HotelOrderController extends Controller
         $roomTypeName = $firstRoomDetail?->name ?? 'Standard Room';
         $mealPlanName = $firstRoomDetail?->meal_plan_name ?? $firstRoomDetail?->meal_plan_code ?? 'Room Only';
         $cancellationPolicy = $firstRoomDetail?->cancellation_policy_type ?? 'Standard Policy';
+        $roomMessages = $roomDetails
+            ->pluck('message')
+            ->map(fn ($msg) => trim((string) ($msg ?? '')))
+            ->filter(fn ($msg) => $msg !== '')
+            ->unique()
+            ->values()
+            ->all();
 
         $roomList = [];
         $totalAdults = 0;
@@ -365,8 +372,8 @@ class HotelOrderController extends Controller
                 'payment_status_bg' => $paymentMeta['bg'],
                 'payment_status_border' => $paymentMeta['border'],
                 'payment_method' => $paymentMethod,
-                'created_at' => $orderAtt->created_at ? Carbon::parse($orderAtt->created_at)->translatedFormat('d M Y, H:i') : '-',
-                'issued_at' => $orderAtt->updated_at ? Carbon::parse($orderAtt->updated_at)->translatedFormat('d M Y, H:i') : '-',
+                'created_at' => $orderAtt->created_at ? Carbon::parse($orderAtt->created_at)->locale('en')->translatedFormat('d M Y, H:i') : '-',
+                'issued_at' => $orderAtt->updated_at ? Carbon::parse($orderAtt->updated_at)->locale('en')->translatedFormat('d M Y, H:i') : '-',
             ],
             'customer' => [
                 'full_name' => $customer?->full_name ?? 'Guest Customer',
@@ -383,11 +390,11 @@ class HotelOrderController extends Controller
                 'city' => $hotelCity,
                 'country' => $hotelCountry,
                 'phone' => $hotelPhone,
-                'check_in' => $checkIn ? $checkIn->translatedFormat('d M Y') : '-',
-                'check_in_full' => $checkIn ? $checkIn->translatedFormat('l, d F Y') : '-',
+                'check_in' => $checkIn ? $checkIn->locale('en')->translatedFormat('d M Y') : '-',
+                'check_in_full' => $checkIn ? $checkIn->locale('en')->translatedFormat('l, d F Y') : '-',
                 'check_in_time' => '14:00',
-                'check_out' => $checkOut ? $checkOut->translatedFormat('d M Y') : '-',
-                'check_out_full' => $checkOut ? $checkOut->translatedFormat('l, d F Y') : '-',
+                'check_out' => $checkOut ? $checkOut->locale('en')->translatedFormat('d M Y') : '-',
+                'check_out_full' => $checkOut ? $checkOut->locale('en')->translatedFormat('l, d F Y') : '-',
                 'check_out_time' => '12:00',
                 'nights' => $nights,
                 'room_type' => $roomTypeName,
@@ -403,6 +410,7 @@ class HotelOrderController extends Controller
                 'ssr_items' => ($hotelBooking?->ssr && trim((string) $hotelBooking->ssr) !== '0')
                     ? array_values(array_filter(array_map('trim', explode(',', (string) $hotelBooking->ssr)), fn ($item) => $item !== ''))
                     : [],
+                'room_messages' => $roomMessages,
             ],
             'rooms' => $roomList,
             'paxes' => $allPaxes,
@@ -418,7 +426,7 @@ class HotelOrderController extends Controller
                 'formatted_total' => 'Rp '.number_format((float) ($order?->total_amount ?? 0), 0, ',', '.'),
             ],
             'terms' => [
-                'Jika Anda memerlukan bantuan mendesak atau mengalami kendala saat check-in di hotel, segera hubungi tim Customer Support Seindo Travel 24/7 di +62 812-1010-3588.',
+                'If you require urgent assistance or experience any issues during check-in at the hotel, please contact Seindo Travel 24/7 Customer Support at +62 812-1010-3588.',
             ],
         ];
     }

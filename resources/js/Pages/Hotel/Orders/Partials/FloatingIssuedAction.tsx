@@ -1,5 +1,5 @@
 import { formatRupiah } from '@/helpers';
-import { Link, router } from '@inertiajs/react';
+import { router } from '@inertiajs/react';
 import {
     AlertCircle,
     Check,
@@ -167,8 +167,8 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                 <div>
                                     <h4 className="text-sm font-extrabold leading-tight text-white">
                                         {isIssued
-                                            ? 'Voucher Diterbitkan'
-                                            : 'Issued Hotel Action'}
+                                            ? 'Voucher Issued'
+                                            : 'Hotel Issue Action'}
                                     </h4>
                                     <p className="text-emerald-100 font-medium text-[11px]">
                                         Invoice:{' '}
@@ -197,18 +197,18 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                         </div>
                                         <div>
                                             <h5 className="text-xs font-black tracking-wide text-emerald-950 uppercase">
-                                                Voucher Resmi Telah Terbit
+                                                Official Voucher Issued
                                             </h5>
                                             <p className="text-emerald-700 font-medium leading-tight text-[11px]">
-                                                Pemesanan hotel terkonfirmasi
-                                                resmi ke supplier.
+                                                Hotel booking has been officially
+                                                confirmed with the supplier.
                                             </p>
                                         </div>
                                     </div>
                                     <div className="bg-white/90 rounded-xl p-2.5 border-emerald-100 space-y-1.5 border text-[11px]">
                                         <div className="flex items-center justify-between">
                                             <span className="font-medium text-slate-500">
-                                                Status Reservasi
+                                                Reservation Status
                                             </span>
                                             <span className="font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full text-[10px]">
                                                 CONFIRMED
@@ -216,10 +216,10 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                         </div>
                                         <div className="flex items-center justify-between">
                                             <span className="font-medium text-slate-500">
-                                                Status Pembayaran
+                                                Payment Status
                                             </span>
                                             <span className="font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full text-[10px]">
-                                                PAID (Lunas)
+                                                PAID
                                             </span>
                                         </div>
                                     </div>
@@ -244,7 +244,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                                         : 'text-slate-500'
                                                 }
                                             />
-                                            Batas Waktu (Time Limit)
+                                            Time Limit
                                         </span>
                                         <span
                                             className={`font-extrabold px-2 py-0.5 tracking-wider rounded-full text-[10px] uppercase ${
@@ -269,7 +269,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                                     00 : 00 : 00
                                                 </span>
                                                 <p className="text-rose-500 font-semibold mt-1 text-[11px]">
-                                                    Waktu booking telah berakhir
+                                                    Booking time limit has expired
                                                 </p>
                                             </div>
                                         ) : (
@@ -281,7 +281,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                                         ).padStart(2, '0')}
                                                     </span>
                                                     <span className="font-bold text-quaternary mt-0.5 text-[9px] uppercase">
-                                                        Jam
+                                                        Hours
                                                     </span>
                                                 </div>
                                                 <span className="-mt-2 font-mono text-base font-bold text-slate-300">
@@ -294,7 +294,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                                         ).padStart(2, '0')}
                                                     </span>
                                                     <span className="font-bold text-quaternary mt-0.5 text-[9px] uppercase">
-                                                        Menit
+                                                        Mins
                                                     </span>
                                                 </div>
                                                 <span className="-mt-2 font-mono text-base font-bold text-slate-300">
@@ -307,7 +307,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                                         ).padStart(2, '0')}
                                                     </span>
                                                     <span className="font-bold text-quaternary mt-0.5 text-[9px] uppercase">
-                                                        Detik
+                                                        Secs
                                                     </span>
                                                 </div>
                                             </div>
@@ -319,7 +319,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                             {isIssued && (
                                 <div className="space-y-1.5">
                                     <label className="font-bold text-primary tracking-wider block text-[11px] uppercase">
-                                        Status Pembayaran
+                                        Payment Status
                                     </label>
                                     <div className="bg-slate-50 border-emerald-200 rounded-xl px-3.5 py-2.5 flex w-full items-center justify-between border">
                                         <span className="text-xs font-bold text-emerald-700 gap-1.5 flex items-center">
@@ -327,15 +327,15 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                                 size={14}
                                                 className="text-emerald-600 stroke-[3]"
                                             />
-                                            PAID (Sudah Lunas)
+                                            PAID
                                         </span>
                                         <span className="font-bold text-slate-500 bg-slate-200/80 px-2 py-0.5 rounded-md text-[10px]">
-                                            Terkunci
+                                            Locked
                                         </span>
                                     </div>
                                     <p className="text-slate-400 font-medium text-[10px]">
-                                        Status pembayaran terkunci otomatis
-                                        karena voucher sudah diterbitkan.
+                                        Payment status is automatically locked
+                                        because the voucher has been issued.
                                     </p>
                                 </div>
                             )}
@@ -343,7 +343,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                             {!isIssued && (
                                 <div className="space-y-1.5">
                                     <label className="font-bold text-primary tracking-wider block text-[11px] uppercase">
-                                        Status Pembayaran (Select)
+                                        Payment Status
                                     </label>
                                     <div className="relative">
                                         <select
@@ -356,10 +356,10 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                             className="bg-white border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-primary shadow-xs focus:ring-emerald-500/20 focus:border-emerald-600 pr-9 w-full cursor-pointer appearance-none border transition-all focus:ring-2 focus:outline-none"
                                         >
                                             <option value="unpaid">
-                                                🟠 Waiting Payment (Belum Lunas)
+                                                Waiting Payment (Unpaid)
                                             </option>
                                             <option value="paid">
-                                                🟢 Paid (Sudah Lunas)
+                                                Paid (Settled)
                                             </option>
                                         </select>
                                         <div className="right-3 text-slate-400 pointer-events-none absolute top-1/2 -translate-y-1/2">
@@ -373,8 +373,8 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                                     size={13}
                                                     className="text-emerald-600 stroke-[3]"
                                                 />
-                                                Pembayaran terverifikasi. Tombol
-                                                Issued aktif.
+                                                Payment verified. Issue button is
+                                                now active.
                                             </p>
                                         ) : (
                                             <p className="text-amber-600 font-semibold gap-1 flex items-center text-[11px]">
@@ -382,8 +382,8 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                                     size={13}
                                                     className="text-amber-500"
                                                 />
-                                                Ubah ke "Paid" untuk memproses
-                                                issued.
+                                                Change to &quot;Paid&quot; to
+                                                proceed with issuing.
                                             </p>
                                         )}
                                     </div>
@@ -393,7 +393,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                             <div className="p-3 bg-slate-50 border-slate-200/80 rounded-xl flex items-center justify-between border">
                                 <div className="flex flex-col">
                                     <span className="font-bold text-quaternary tracking-wider text-[10px] uppercase">
-                                        Total Tagihan
+                                        Total Amount
                                     </span>
                                     <span className="font-mono text-sm font-bold text-primary">
                                         {formatRupiah(totalPayment)}
@@ -401,7 +401,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                 </div>
                                 <div className="flex flex-col items-end text-right">
                                     <span className="font-bold text-quaternary tracking-wider text-[10px] uppercase">
-                                        Alokasi
+                                        Allocation
                                     </span>
                                     <span className="text-xs font-bold text-quaternary">
                                         {totalRooms} Room • {totalGuests} Pax
@@ -412,7 +412,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                             <div className="pt-1">
                                 {isIssued ? (
                                     <div className="space-y-2">
-                                        <Link
+                                        <a
                                             href={route(
                                                 'hotel.orders.orderPreviewPdf',
                                                 rawOrderCodeForUrl,
@@ -422,12 +422,12 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                             className="gap-2 py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-extrabold shadow-md hover:shadow-lg group inline-flex w-full cursor-pointer items-center justify-center transition-all active:scale-[0.98]"
                                         >
                                             <Printer size={16} />
-                                            CETAK / DOWNLOAD VOUCHER{' '}
-                                        </Link>
+                                            PRINT / DOWNLOAD VOUCHER
+                                        </a>
                                         <div className="px-1 flex items-center justify-between">
                                             <span className="text-emerald-600 font-semibold gap-1 flex items-center text-[11px]">
                                                 <CheckCircle2 size={13} />
-                                                Voucher Siap Digunakan
+                                                Voucher Ready to Use
                                             </span>
                                         </div>
                                     </div>
@@ -441,7 +441,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                                 }
                                                 className="gap-2 py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-extrabold shadow-md hover:shadow-lg group inline-flex w-full cursor-pointer items-center justify-center transition-all active:scale-[0.98]"
                                             >
-                                                HOTEL ISSUED NOW
+                                                ISSUE HOTEL NOW
                                             </button>
                                         ) : (
                                             <button
@@ -450,8 +450,8 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                                 className="gap-2 py-3.5 px-4 bg-slate-100 border-slate-200 text-slate-400 rounded-xl text-sm font-bold inline-flex w-full cursor-not-allowed items-center justify-center border opacity-80"
                                             >
                                                 {countdown.isExpired
-                                                    ? 'WAKTU EXPIRED'
-                                                    : 'MENUNGGU PEMBAYARAN'}
+                                                    ? 'TIME EXPIRED'
+                                                    : 'AWAITING PAYMENT'}
                                             </button>
                                         )}
                                     </div>
@@ -467,7 +467,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                 ? 'translate-y-0 pointer-events-auto visible scale-100 opacity-100'
                                 : 'translate-y-4 bottom-0 right-0 pointer-events-none invisible absolute scale-90 opacity-0'
                         }`}
-                        title="Klik untuk membuka Issued Action"
+                        title="Click to open Hotel Issue Action"
                     >
                         {isIssued ? (
                             <>
@@ -478,7 +478,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                             className="text-white"
                                         />
                                     </span>
-                                    <span>Voucher Hotel Issued</span>
+                                    <span>Hotel Voucher Issued</span>
                                 </div>
                                 <div className="h-4 bg-white/20 w-px" />
                                 <div className="gap-1.5 font-bold text-xs text-white bg-white/20 px-2.5 py-1 flex items-center rounded-full">
@@ -508,7 +508,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                             }`}
                                         />
                                     </span>
-                                    <span>Issued Hotel Action</span>
+                                    <span>Hotel Issue Action</span>
                                 </div>
                                 <div className="h-4 bg-white/20 w-px" />
                                 <div className="gap-1.5 font-mono text-xs font-bold text-emerald-100 bg-white/15 px-2.5 py-1 flex items-center rounded-full">
@@ -541,10 +541,10 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                     </div>
                                     <div>
                                         <h3 className="text-base font-extrabold text-primary">
-                                            Konfirmasi Issued Hotel
+                                            Confirm Hotel Issue
                                         </h3>
                                         <p className="text-xs font-medium text-slate-500">
-                                            Penerbitan voucher resmi hotel
+                                            Official hotel voucher issuance
                                         </p>
                                     </div>
                                 </div>
@@ -569,7 +569,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                     </div>
                                     <div className="pb-2 border-slate-200 flex items-center justify-between border-b">
                                         <span className="font-medium text-slate-500">
-                                            Kode Order
+                                            Order Code
                                         </span>
                                         <span className="font-mono font-bold text-slate-800">
                                             {rawOrderCode}
@@ -577,15 +577,15 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                     </div>
                                     <div className="pb-2 border-slate-200 flex items-center justify-between border-b">
                                         <span className="font-medium text-slate-500">
-                                            Status Pembayaran
+                                            Payment Status
                                         </span>
                                         <span className="font-bold text-emerald-600">
-                                            PAID (Lunas)
+                                            PAID
                                         </span>
                                     </div>
                                     <div className="pt-1 flex items-center justify-between">
                                         <span className="font-bold text-slate-500">
-                                            Total Tagihan
+                                            Total Amount
                                         </span>
                                         <span className="font-mono text-base font-black text-primary">
                                             {formatRupiah(totalPayment)}
@@ -594,10 +594,9 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                 </div>
 
                                 <p className="text-xs leading-relaxed text-slate-500">
-                                    Apakah Anda yakin ingin memproses issued
-                                    untuk pesanan hotel ini? Setelah di-issued,
-                                    voucher hotel akan berstatus resmi dan
-                                    dikonfirmasi ke supplier.
+                                    Are you sure you want to issue this hotel
+                                    order? Once issued, the hotel voucher will
+                                    be officially confirmed with the supplier.
                                 </p>
                             </div>
 
@@ -607,7 +606,7 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                     onClick={() => setIsConfirmModalOpen(false)}
                                     className="px-4 py-2.5 bg-white border-slate-200 text-slate-700 font-bold rounded-xl text-xs hover:bg-slate-100 cursor-pointer border transition-colors"
                                 >
-                                    Batal
+                                    Cancel
                                 </button>
                                 <button
                                     type="button"
@@ -618,12 +617,12 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                                     {isSubmitting ? (
                                         <>
                                             <span className="w-3.5 h-3.5 border-white/30 border-t-white animate-spin rounded-full border-2" />
-                                            Memproses...
+                                            Processing...
                                         </>
                                     ) : (
                                         <>
                                             <CheckCircle2 size={15} />
-                                            Ya, Terbitkan Voucher
+                                            Yes, Issue Voucher
                                         </>
                                     )}
                                 </button>
@@ -640,11 +639,11 @@ const FloatingIssuedAction: React.FC<FloatingIssuedActionProps> = React.memo(
                         />
                         <div>
                             <h5 className="text-sm font-bold">
-                                Voucher Hotel Berhasil Diterbitkan!
+                                Hotel Voucher Issued Successfully!
                             </h5>
                             <p className="text-xs text-emerald-100">
-                                Reservasi hotel telah resmi dikonfirmasi ke
-                                supplier.
+                                Hotel reservation has been officially confirmed
+                                with the supplier.
                             </p>
                         </div>
                         <button

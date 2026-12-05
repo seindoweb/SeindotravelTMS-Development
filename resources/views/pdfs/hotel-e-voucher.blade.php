@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Voucher Hotel - {{ $data['hotel']['name'] ?? 'Booking' }} ({{ $data['order']['code'] ?? '' }})</title>
+    <title>Hotel E-Voucher - {{ $data['hotel']['name'] ?? 'Booking' }} ({{ $data['order']['code'] ?? '' }})</title>
 
     <style>
         /* Base Reset & Typography */
@@ -676,7 +676,7 @@
                     <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
                     <rect x="6" y="14" width="12" height="8"></rect>
                 </svg>
-                Cetak Voucher
+                Print Voucher
             </button>
             <a href="{{ route('hotel.orders.orderDownloadPdf', $data['order']['safe_code']) }}" class="topbar-btn btn-download">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -699,7 +699,7 @@
                 </div>
                 <div class="header-meta">
                     <div class="doc-main-title">Hotel Voucher</div>
-                    <div class="doc-sub-title">Bukti Konfirmasi Reservasi Hotel</div>
+                    <div class="doc-sub-title">Official Hotel Reservation Confirmation</div>
                     <span class="doc-badge-status" style="{{ $badgeStyle }}">{{ $data['order']['status_label'] }}</span>
                 </div>
             </div>
@@ -711,15 +711,15 @@
                         <span class="ref-value accent">{{ $data['order']['reference_id'] ?: '-' }}</span>
                     </div>
                     <div class="ref-item">
-                        <span class="ref-label">Kode Reservasi TMS</span>
+                        <span class="ref-label">TMS Booking Code</span>
                         <span class="ref-value">{{ $data['order']['code'] }}</span>
                     </div>
                     <div class="ref-item">
-                        <span class="ref-label">Tamu Utama (Lead)</span>
+                        <span class="ref-label">Lead Guest</span>
                         <span class="ref-value text-lead">{{ $data['customer']['lead_guest'] }}</span>
                     </div>
                     <div class="ref-item">
-                        <span class="ref-label">Nomor Invoice</span>
+                        <span class="ref-label">Invoice Number</span>
                         <span class="ref-value">{{ $data['order']['invoice_number'] }}</span>
                     </div>
                 </div>
@@ -727,7 +727,7 @@
 
             <div class="section-block">
                 <div class="section-head">
-                    <span>Informasi Hotel &amp; Jadwal Menginap</span>
+                    <span>Hotel Information &amp; Stay Schedule</span>
                     <span class="section-head-sub">ID: {{ $data['hotel']['code'] }}</span>
                 </div>
 
@@ -738,7 +738,7 @@
                             @for ($i = 0; $i < $data['hotel']['rating']; $i++)
                                 ★
                             @endfor
-                            <span class="hotel-rating-text">({{ $data['hotel']['rating'] }} Bintang)</span>
+                            <span class="hotel-rating-text">({{ $data['hotel']['rating'] }} {{ $data['hotel']['rating'] > 1 ? 'Stars' : 'Star' }})</span>
                         </div>
                         <p class="hotel-address">
                             {{ $data['hotel']['address'] }}
@@ -750,7 +750,7 @@
                             @endif
                         </p>
                         @if(!empty($data['hotel']['phone']) && $data['hotel']['phone'] !== '-')
-                            <div class="hotel-phone">Telp: {{ $data['hotel']['phone'] }}</div>
+                            <div class="hotel-phone">Phone: {{ $data['hotel']['phone'] }}</div>
                         @endif
                     </div>
 
@@ -759,16 +759,16 @@
                             <div class="schedule-box">
                                 <span class="schedule-label">Check-In</span>
                                 <div class="schedule-date">{{ $data['hotel']['check_in_full'] }}</div>
-                                <div class="schedule-time">Mulai {{ $data['hotel']['check_in_time'] }}</div>
+                                <div class="schedule-time">From {{ $data['hotel']['check_in_time'] }}</div>
                             </div>
                             <div class="schedule-box">
                                 <span class="schedule-label">Check-Out</span>
                                 <div class="schedule-date">{{ $data['hotel']['check_out_full'] }}</div>
-                                <div class="schedule-time">Sebelum {{ $data['hotel']['check_out_time'] }}</div>
+                                <div class="schedule-time">Before {{ $data['hotel']['check_out_time'] }}</div>
                             </div>
                         </div>
                         <div class="schedule-bottom">
-                            Durasi: {{ $data['hotel']['nights'] }} Malam
+                            Duration: {{ $data['hotel']['nights'] }} {{ $data['hotel']['nights'] > 1 ? 'Nights' : 'Night' }}
                         </div>
                     </div>
                 </div>
@@ -776,8 +776,8 @@
 
             <div class="section-block">
                 <div class="section-head">
-                    <span>Rincian Kamar &amp; Tamu Terdaftar</span>
-                    <span class="section-head-sub">{{ $data['hotel']['total_rooms'] }} Kamar &bull; {{ $data['hotel']['total_guests'] }} Tamu</span>
+                    <span>Room &amp; Registered Guest Details</span>
+                    <span class="section-head-sub">{{ $data['hotel']['total_rooms'] }} {{ $data['hotel']['total_rooms'] > 1 ? 'Rooms' : 'Room' }} &bull; {{ $data['hotel']['total_guests'] }} {{ $data['hotel']['total_guests'] > 1 ? 'Guests' : 'Guest' }}</span>
                 </div>
 
                 <div class="room-specs-bar">
@@ -787,16 +787,16 @@
                         <span class="tag tag-policy">{{ $data['hotel']['cancellation_policy'] }}</span>
                     </div>
                     <div class="room-specs-right">
-                        {{ $data['hotel']['total_adults'] }} Dewasa{{ $data['hotel']['total_children'] > 0 ? ', ' . $data['hotel']['total_children'] . ' Anak' : '' }}
+                        {{ $data['hotel']['total_adults'] }} {{ $data['hotel']['total_adults'] > 1 ? 'Adults' : 'Adult' }}{{ $data['hotel']['total_children'] > 0 ? ', ' . $data['hotel']['total_children'] . ($data['hotel']['total_children'] > 1 ? ' Children' : ' Child') : '' }}
                     </div>
                 </div>
 
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th style="width: 15%;">Kamar</th>
-                            <th style="width: 55%;">Nama Tamu</th>
-                            <th style="width: 30%;">Tipe / Keterangan</th>
+                            <th style="width: 15%;">Room</th>
+                            <th style="width: 55%;">Guest Name</th>
+                            <th style="width: 30%;">Type / Remarks</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -805,7 +805,7 @@
                                 <tr>
                                     @if ($paxIndex === 0)
                                         <td rowspan="{{ count($room['paxes']) ?: 1 }}" style="font-weight: 700; vertical-align: top; background: #fafafa; border-right: 1px solid #e2e8f0;">
-                                            Kamar {{ $room['room_no'] }}
+                                            Room {{ $room['room_no'] }}
                                         </td>
                                     @endif
                                     <td>
@@ -815,7 +815,7 @@
                                         @endif
                                     </td>
                                     <td style="color: #64748b;">
-                                        {{ !empty($pax['age']) ? $pax['age'] . ' Tahun' : 'Dewasa' }}
+                                        {{ !empty($pax['age']) ? $pax['age'] . ' Years Old' : 'Adult' }}
                                     </td>
                                 </tr>
                             @endforeach
@@ -826,7 +826,7 @@
 
             <div class="lower-grid">
                 <div class="card-instructions">
-                    <div class="card-instructions-title">Permintaan Khusus (Special Request)</div>
+                    <div class="card-instructions-title">Special Requests</div>
                     @if(!empty($data['hotel']['ssr_items']))
                         <div class="ssr-list">
                             @foreach ($data['hotel']['ssr_items'] as $ssrItem)
@@ -834,38 +834,42 @@
                             @endforeach
                         </div>
                     @else
-                        <div class="ssr-empty">Tidak ada permintaan khusus.</div>
+                        <div class="ssr-empty">No special requests.</div>
                     @endif
 
                     <div class="card-instructions-divider"></div>
 
-                    <div class="card-instructions-title">Petunjuk Penting Check-In</div>
-                    @foreach ($data['terms'] as $term)
-                        <p class="card-instructions-text">{{ $term }}</p>
-                    @endforeach
+                    <div class="card-instructions-title">Room Message</div>
+                    @if(!empty($data['hotel']['room_messages']))
+                        @foreach ($data['hotel']['room_messages'] as $roomMsg)
+                            <p class="card-instructions-text" style="white-space: pre-line; margin-bottom: 6px;">{{ $roomMsg }}</p>
+                        @endforeach
+                    @else
+                        <div class="ssr-empty" style="margin-bottom: 0;">No room message.</div>
+                    @endif
                 </div>
 
                 <div class="card-payment">
                     <div>
-                        <div class="payment-title">Rincian Pembayaran</div>
+                        <div class="payment-title">Payment Summary</div>
                         <div class="payment-row">
-                            <span>Status Pembayaran</span>
+                            <span>Payment Status</span>
                             <span class="badge-payment" style="color: {{ $data['order']['payment_status_color'] ?? '#B45309' }}; background-color: {{ $data['order']['payment_status_bg'] ?? '#FFFBEB' }}; border-color: {{ $data['order']['payment_status_border'] ?? '#FDE68A' }};">
                                 {{ $data['order']['payment_status'] }}
                             </span>
                         </div>
                         <div class="payment-row">
-                            <span>Metode Pembayaran</span>
+                            <span>Payment Method</span>
                             <span style="font-weight: 600; color: #0f172a;">{{ $data['order']['payment_method'] }}</span>
                         </div>
                         <div class="payment-row">
-                            <span>Nomor Invoice</span>
+                            <span>Invoice Number</span>
                             <span style="font-family: ui-monospace, monospace; font-weight: 600;">{{ $data['order']['invoice_number'] }}</span>
                         </div>
                     </div>
 
                     <div class="payment-row total-row">
-                        <span>Total Biaya (Nett)</span>
+                        <span>Total Amount (Nett)</span>
                         <span class="total-amount">{{ $data['pricing']['formatted_total'] }}</span>
                     </div>
                 </div>
