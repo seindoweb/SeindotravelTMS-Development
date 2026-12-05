@@ -63,13 +63,13 @@ export default function BookReferenceModal({
                     json?.data?.errors?.general ||
                     json?.meta?.message ||
                     json?.message ||
-                    'Gagal memuat rincian terbaru dari supplier';
+                    'Failed to load latest details from supplier';
                 setApiError(msg);
             } else {
                 setApiData(json);
             }
         } catch {
-            setApiError('Gagal terhubung ke layanan reservasi.');
+            setApiError('Failed to connect to reservation service.');
         } finally {
             setIsLoading(false);
         }
@@ -330,7 +330,7 @@ ${guestLines.join('\n')}`;
             id: 'mgBookingId',
             label: 'MG Booking ID',
             value: mgBookingID,
-            description: 'Nomor booking konfirmasi dari supplier MG Bedbank',
+            description: 'Confirmed booking ID from MG Bedbank supplier',
             highlight: true,
         });
     }
@@ -340,7 +340,7 @@ ${guestLines.join('\n')}`;
             id: 'agencyVoucherNo',
             label: 'Agency Voucher No.',
             value: agencyVoucherNo,
-            description: 'Nomor voucher resmi dari supplier MG',
+            description: 'Official voucher number from MG supplier',
             highlight: true,
         });
     }
@@ -350,31 +350,31 @@ ${guestLines.join('\n')}`;
             id: 'sessionId',
             label: 'Microservice Session ID',
             value: sessionId,
-            description: 'Kunci sesi API microservice',
+            description: 'Microservice API session key',
         },
         {
             id: 'rateKey',
             label: 'Supplier Rate Key',
             value: firstRateKey,
-            description: 'Kunci tarif kamar unik dari supplier',
+            description: 'Unique room rate key from supplier',
         },
         {
             id: 'hotelCode',
             label: 'Supplier Hotel Code',
             value: supplierHotelId,
-            description: 'ID hotel pada database supplier',
+            description: 'Hotel ID in supplier database',
         },
         {
             id: 'orderCode',
             label: 'TMS Order Code',
             value: rawOrderCode,
-            description: 'Kode referensi internal sistem TMS',
+            description: 'Internal TMS order reference code',
         },
         {
             id: 'invoice',
             label: 'Invoice Number',
             value: invoiceNumber,
-            description: 'Nomor tagihan pembayaran',
+            description: 'Payment billing invoice number',
         },
     );
 
@@ -404,8 +404,8 @@ ${guestLines.join('\n')}`;
                             )}
                         </div>
                         <p className="text-xs text-slate-500">
-                            Rincian identitas reservasi untuk sinkronisasi
-                            supplier & operasional
+                            Reservation identifiers for supplier &amp;
+                            operational synchronization
                         </p>
                     </div>
 
@@ -415,7 +415,7 @@ ${guestLines.join('\n')}`;
                             onClick={fetchReservationDetails}
                             disabled={isLoading}
                             className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-colors disabled:opacity-50"
-                            title="Refresh data dari supplier"
+                            title="Refresh data from supplier"
                         >
                             <RefreshCw
                                 size={16}
@@ -426,7 +426,7 @@ ${guestLines.join('\n')}`;
                             type="button"
                             onClick={onClose}
                             className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl cursor-pointer transition-colors"
-                            title="Tutup (Esc)"
+                            title="Close (Esc)"
                         >
                             <X size={18} />
                         </button>
@@ -442,11 +442,10 @@ ${guestLines.join('\n')}`;
                             />
                             <div className="flex-1">
                                 <p className="font-semibold">
-                                    Informasi Supplier Offline
+                                    Supplier Information Offline
                                 </p>
                                 <p className="text-amber-700 mt-0.5">
-                                    {apiError}. Menampilkan data lokal
-                                    tersimpan.
+                                    {apiError}. Displaying cached local data.
                                 </p>
                             </div>
                             <button
@@ -454,7 +453,7 @@ ${guestLines.join('\n')}`;
                                 onClick={fetchReservationDetails}
                                 className="font-bold text-amber-900 hover:text-amber-950 cursor-pointer underline"
                             >
-                                Coba Lagi
+                                Retry
                             </button>
                         </div>
                     )}
@@ -465,7 +464,7 @@ ${guestLines.join('\n')}`;
                                 Technical Identifiers
                             </h3>
                             <span className="text-slate-400 text-[11px]">
-                                Klik untuk menyalin kode
+                                Click to copy code
                             </span>
                         </div>
 
@@ -524,12 +523,12 @@ ${guestLines.join('\n')}`;
                                                         size={13}
                                                         className="text-emerald-700 stroke-[3]"
                                                     />
-                                                    <span>Tersalin</span>
+                                                    <span>Copied</span>
                                                 </>
                                             ) : (
                                                 <>
                                                     <Copy size={13} />
-                                                    <span>Salin</span>
+                                                    <span>Copy</span>
                                                 </>
                                             )}
                                         </button>
@@ -550,7 +549,7 @@ ${guestLines.join('\n')}`;
                                 </p>
                             </div>
                             <span className="text-xs font-bold text-slate-700 bg-white border-slate-200 px-2.5 py-1 rounded-md shrink-0 border">
-                                {nights} Malam
+                                {nights} {nights > 1 ? 'Nights' : 'Night'}
                             </span>
                         </div>
 
@@ -573,7 +572,7 @@ ${guestLines.join('\n')}`;
                             </div>
                             <div>
                                 <span className="font-bold text-slate-400 tracking-wider block text-[10px] uppercase">
-                                    Tipe Kamar
+                                    Room Type
                                 </span>
                                 <span
                                     className="font-semibold text-slate-900 mt-0.5 block truncate"
@@ -584,7 +583,7 @@ ${guestLines.join('\n')}`;
                             </div>
                             <div>
                                 <span className="font-bold text-slate-400 tracking-wider block text-[10px] uppercase">
-                                    Paket Makan
+                                    Meal Plan
                                 </span>
                                 <span
                                     className="font-semibold text-slate-900 mt-0.5 block truncate"
@@ -620,13 +619,16 @@ ${guestLines.join('\n')}`;
                                           >
                                               <div className="text-xs font-bold text-slate-700 flex items-center justify-between">
                                                   <span>
-                                                      Kamar{' '}
+                                                      Room{' '}
                                                       {r.roomNo || rIdx + 1}
                                                   </span>
                                                   <span className="font-normal text-slate-400 text-[11px]">
-                                                      {r.noOfAdults || 1} Dewasa
+                                                      {r.noOfAdults || 1}{' '}
+                                                      {(r.noOfAdults || 1) > 1
+                                                          ? 'Adults'
+                                                          : 'Adult'}
                                                       {r.noOfChild > 0
-                                                          ? `, ${r.noOfChild} Anak`
+                                                          ? `, ${r.noOfChild} ${r.noOfChild > 1 ? 'Children' : 'Child'}`
                                                           : ''}
                                                   </span>
                                               </div>
@@ -661,7 +663,7 @@ ${guestLines.join('\n')}`;
                                                                           ? 'Lead Guest • '
                                                                           : ''}
                                                                       {p.age
-                                                                          ? `${p.age} th`
+                                                                          ? `${p.age} yrs`
                                                                           : 'Adult'}
                                                                   </span>
                                                               </div>
@@ -687,13 +689,19 @@ ${guestLines.join('\n')}`;
                                           >
                                               <div className="text-xs font-bold text-slate-700 flex items-center justify-between">
                                                   <span>
-                                                      Kamar{' '}
+                                                      Room{' '}
                                                       {r.room_no || rIdx + 1}
                                                   </span>
                                                   <span className="font-normal text-slate-400 text-[11px]">
                                                       {r.no_of_adults || 1}{' '}
-                                                      Dewasa,{' '}
-                                                      {r.no_of_child || 0} Anak
+                                                      {(r.no_of_adults || 1) > 1
+                                                          ? 'Adults'
+                                                          : 'Adult'}
+                                                      , {r.no_of_child || 0}{' '}
+                                                      {(r.no_of_child || 0) ===
+                                                      1
+                                                          ? 'Child'
+                                                          : 'Children'}
                                                   </span>
                                               </div>
 
@@ -727,7 +735,7 @@ ${guestLines.join('\n')}`;
                                                                           ? 'Lead Guest • '
                                                                           : ''}
                                                                       {p.age
-                                                                          ? `${p.age} th`
+                                                                          ? `${p.age} yrs`
                                                                           : 'Adult'}
                                                                   </span>
                                                               </div>

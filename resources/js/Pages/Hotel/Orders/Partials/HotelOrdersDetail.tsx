@@ -6,6 +6,7 @@ import {
     ArrowLeft,
     BedDouble,
     CircleDollarSign,
+    CloudCog,
     CreditCard,
     Hotel,
     MapPin,
@@ -42,6 +43,7 @@ export default function HotelOrdersDetail({
     const testing = orderProductAttribute;
     const hotelBooking = testing?.hotel_booking;
     const roomDetails = hotelBooking?.hotel_booking_room_details || [];
+    console.log(roomDetails)
     const rooms = hotelBooking?.hotel_booking_rooms || [];
 
     const referenceId = orderProductAttribute?.reference_id ?? '-';
