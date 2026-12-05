@@ -9,6 +9,9 @@ import {
     MapPinned,
     Plane,
     PlaneIcon,
+    Receipt,
+    ReceiptText,
+    TowerControlIcon,
 } from 'lucide-react';
 import { Link } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
@@ -36,6 +39,8 @@ export default function AuthenticatedMenuFlights({
 
     const isFlightBookings = route().current('flight.bookings.*');
 
+    const isAirports = route().current('flight.airports.*');
+
     // Airline Markup
     const isAirlineMarkup = route().current('flight.markups.airline.*');
 
@@ -46,7 +51,8 @@ export default function AuthenticatedMenuFlights({
     const isMarkupPage = isAirlineMarkup || isAirportMarkup;
 
     // Apakah sedang berada di halaman Flights?
-    const isFlightsPage = isFlightOrders || isFlightBookings || isMarkupPage;
+    const isFlightsPage =
+        isFlightOrders || isFlightBookings || isMarkupPage || isAirports;
 
     /*
     |--------------------------------------------------------------------------
@@ -175,7 +181,7 @@ export default function AuthenticatedMenuFlights({
                                         : 'bg-secondary-dark text-quaternary',
                                 ].join(' ')}
                             >
-                                <ClipboardList size={16} />
+                                <ReceiptText size={16} />
                             </div>
 
                             <div className="min-w-0 flex-1">
@@ -416,6 +422,55 @@ export default function AuthenticatedMenuFlights({
                                 </Link>
                             </div>
                         </div>
+
+                        {/* =================================================
+                            AIRPORTS
+                        ================================================== */}
+
+                        <Link
+                            href={route('flight.airports.index')}
+                            className={[
+                                'group gap-3 rounded-xl px-3 py-3 flex items-center',
+                                'transition-all duration-150',
+
+                                isAirports
+                                    ? 'bg-tertiary/10 text-tertiary'
+                                    : 'text-quaternary-dark hover:bg-secondary hover:text-primary',
+                            ].join(' ')}
+                        >
+                            <div
+                                className={[
+                                    'h-8 w-8 rounded-lg flex shrink-0 items-center justify-center',
+
+                                    isAirports
+                                        ? 'bg-tertiary/10 text-tertiary'
+                                        : 'bg-secondary-dark text-quaternary',
+                                ].join(' ')}
+                            >
+                                <TowerControlIcon size={16} />
+                            </div>
+
+                            <div className="min-w-0 flex-1">
+                                <p className="text-xs font-semibold">
+                                    Airports
+                                </p>
+
+                                <p className="mt-0.5 text-quaternary-bright text-[10px]">
+                                    Manage all available airports.
+                                </p>
+                            </div>
+
+                            <ChevronRight
+                                size={15}
+                                className={[
+                                    'shrink-0 transition-transform duration-150',
+
+                                    isAirports
+                                        ? 'text-tertiary'
+                                        : 'group-hover:translate-x-0.5 text-[#CBD5E1]',
+                                ].join(' ')}
+                            />
+                        </Link>
                     </div>
                 </div>
             </div>

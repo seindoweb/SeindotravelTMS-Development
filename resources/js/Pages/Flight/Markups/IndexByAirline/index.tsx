@@ -2,7 +2,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
 
-export default function index() {
+export default function Index() {
     return (
         <AuthenticatedLayout
             header={

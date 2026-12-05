@@ -3,6 +3,7 @@
 use App\Http\Controllers\Pages\DashboardController;
 use App\Http\Controllers\Pages\Finances\FlightsViaController;
 use App\Http\Controllers\Pages\Finances\HotelsMgController;
+use App\Http\Controllers\Pages\Flights\AirportController;
 use App\Http\Controllers\Pages\Flights\FlightBookingController;
 use App\Http\Controllers\Pages\Flights\FlightMarkupController;
 use App\Http\Controllers\Pages\Flights\FlightOrderController;
@@ -97,6 +98,10 @@ Route::middleware(['auth', 'verified', 'has.role'])->group(function () {
                 Route::match(['get', 'post'], '/', [FlightMarkupController::class, 'indexByAirport'])->name('index');
             });
         });
+
+        Route::prefix('airports')->name('airports.')->group(function () {
+            Route::match(['get', 'post'], '/', [AirportController::class, 'index'])->name('index');
+        });
     });
 
     Route::prefix('hotel')->name('hotel.')->group(function () {
@@ -129,10 +134,6 @@ Route::middleware(['auth', 'verified', 'has.role'])->group(function () {
                 Route::match(['get', 'post'], '/{id}/edit', [HotelMarkupController::class, 'editDestination'])->name('edit');
             });
         });
-    });
-
-    Route::prefix('flights')->name('flights.')->group(function () {
-        Route::match(['get', 'post'], '/', [DashboardController::class, 'index'])->name('index');
     });
 
     Route::prefix('tours')->name('tours.')->group(function () {
@@ -227,5 +228,5 @@ Route::get('/test', function () {
     }
 });
 
-require __DIR__.'/auth.php';
-require __DIR__.'/locale.php';
+require __DIR__ . '/auth.php';
+require __DIR__ . '/locale.php';

@@ -3,7 +3,7 @@ import { Paginate } from '@/types';
 import { Head } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
 
-export default function OrderList() {
+export default function Index() {
     return (
         <AuthenticatedLayout
             header={
