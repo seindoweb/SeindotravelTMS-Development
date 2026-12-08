@@ -111,7 +111,7 @@ export default function TravellerDetailModal({
                     className="bg-white rounded-2xl shadow-2xl max-w-2xl relative flex max-h-[92vh] w-full flex-col overflow-hidden"
                     onClick={(e) => e.stopPropagation()}
                 >
-                    <div className="from-slate-900 via-slate-800 to-primary text-white p-6 relative shrink-0 overflow-hidden bg-gradient-to-br">
+                    <div className="from-slate-900 via-slate-800 to-primary text-white p-5 relative shrink-0 overflow-hidden bg-gradient-to-br">
                         <button
                             onClick={onClose}
                             title="Close (Esc)"
@@ -120,12 +120,12 @@ export default function TravellerDetailModal({
                             <X size={10} />
                         </button>
 
-                        <div className="-right-8 -bottom-11 pointer-events-none absolute opacity-10 select-none">
+                        <div className="-right-8 -bottom-12 pointer-events-none absolute opacity-10 select-none">
                             <User size={168} />
                         </div>
 
                         <div className="gap-4 relative z-10 flex items-center">
-                            <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md border-white/20 text-sm font-black text-white shadow-inner flex shrink-0 items-center justify-center border">
+                            <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md border-white/20 text-base font-black text-white shadow-inner flex shrink-0 items-center justify-center border">
                                 {initials}
                             </div>
                             <div className="min-w-0 pr-8 flex-1">

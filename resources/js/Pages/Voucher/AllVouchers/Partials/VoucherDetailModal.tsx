@@ -104,8 +104,8 @@ export default function VoucherDetailModal({
                     </div>
 
                     <div className="gap-4 relative z-10 flex items-center">
-                        <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-md border-white/20 text-white shadow-inner flex shrink-0 items-center justify-center border">
-                            <Ticket size={20} />
+                        <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md border-white/20 text-white shadow-inner flex shrink-0 items-center justify-center border">
+                            <Ticket size={25} />
                         </div>
                         <div className="min-w-0 pr-8 flex-1">
                             <div className="gap-2 flex flex-wrap items-center">

@@ -161,7 +161,7 @@ export default function AirportDetailModal({
                         </div>
 
                         <div className="gap-4 relative z-10 flex items-center">
-                            <div className="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-md border-white/20 text-lg font-black text-white shadow-inner font-mono flex shrink-0 items-center justify-center border">
+                            <div className="w-12 h-12 p-1 rounded-2xl bg-white/10 backdrop-blur-md border-white/20 text-base font-black text-white shadow-inner font-mono flex shrink-0 items-center justify-center border">
                                 {current.iataCode || <Plane size={20} />}
                             </div>
                             <div className="min-w-0 pr-8 flex-1">
