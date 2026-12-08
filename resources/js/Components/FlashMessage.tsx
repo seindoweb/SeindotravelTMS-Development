@@ -47,6 +47,19 @@ const styles = {
     },
 };
 
+const FLASH_STORAGE_KEY = 'app_flash_message';
+const FLASH_EVENT_NAME = 'app:flash';
+
+export function triggerFlashMessage(type: MessageType, text: string) {
+    const payload: Message = { type, text };
+    try {
+        sessionStorage.setItem(FLASH_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+        // Ignore storage errors
+    }
+    window.dispatchEvent(new CustomEvent<Message>(FLASH_EVENT_NAME, { detail: payload }));
+}
+
 export default function FlashMessage() {
     const { flash } = usePage<PageProps>().props;
 
@@ -62,10 +75,39 @@ export default function FlashMessage() {
                 type,
                 text: flash[type]!,
             });
-        } else {
-            setMessage(null);
+            return;
         }
+
+        try {
+            const stored = sessionStorage.getItem(FLASH_STORAGE_KEY);
+            if (stored) {
+                sessionStorage.removeItem(FLASH_STORAGE_KEY);
+                const parsed = JSON.parse(stored) as Message;
+                if (parsed?.type && parsed?.text) {
+                    setMessage(parsed);
+                    return;
+                }
+            }
+        } catch {
+            // Ignore storage errors
+        }
+
+        setMessage(null);
     }, [flash]);
+
+    useEffect(() => {
+        const handleCustomFlash = (e: Event) => {
+            const customEvent = e as CustomEvent<Message>;
+            if (customEvent.detail?.type && customEvent.detail?.text) {
+                setMessage(customEvent.detail);
+            }
+        };
+
+        window.addEventListener(FLASH_EVENT_NAME, handleCustomFlash);
+        return () => {
+            window.removeEventListener(FLASH_EVENT_NAME, handleCustomFlash);
+        };
+    }, []);
 
     if (!message) return null;
 

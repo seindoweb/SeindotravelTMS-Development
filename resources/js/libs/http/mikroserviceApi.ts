@@ -8,6 +8,14 @@ export const hotelMicroserviceApi = axios.create({
     },
 });
 
+export const flightMicroserviceApi = axios.create({
+    baseURL: import.meta.env.VITE_FLIGHT_MICROSERVICE_API_URL ?? "https://travelflightcdn.seindo.dev/api/v2026",
+    headers: {
+        AccessPermissionToken: import.meta.env.FLIGHT_MICROSERVICE_API_ACCESS_PERMISSION_TOKEN ?? "master-access-token",
+        Accept: 'application/json',
+    },
+});
+
 // travelApi.interceptors.response.use(
 //     (response) => response,
 //     (error) => {

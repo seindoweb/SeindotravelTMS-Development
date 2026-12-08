@@ -57,7 +57,6 @@ export default function AdministratorForm({
     const [availableRoles, setAvailableRoles] = useState<RoleProps[]>([]);
     const [loadingRoles, setLoadingRoles] = useState(true);
 
-    // Customer email search state (for create mode)
     const [searchQuery, setSearchQuery] = useState(administrator?.email ?? '');
     const debouncedSearch = useDebounce(searchQuery, 350);
     const [customerOptions, setCustomerOptions] = useState<UserProps[]>([]);
@@ -68,7 +67,6 @@ export default function AdministratorForm({
     );
     const dropdownRef = useRef<HTMLDivElement>(null);
 
-    // Fetch static roles from API
     useEffect(() => {
         let isMounted = true;
         setLoadingRoles(true);
@@ -88,7 +86,6 @@ export default function AdministratorForm({
         };
     }, []);
 
-    // Search customers by email/name in create mode
     useEffect(() => {
         if (isEdit || !dropdownOpen) return;
 
@@ -112,7 +109,6 @@ export default function AdministratorForm({
         };
     }, [debouncedSearch, dropdownOpen, isEdit]);
 
-    // Close dropdown when clicking outside
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (
@@ -199,7 +195,6 @@ export default function AdministratorForm({
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-7">
-                    {/* Customer Email Selection */}
                     <div>
                         <InputLabel
                             htmlFor="customer-email"
@@ -342,7 +337,6 @@ export default function AdministratorForm({
 
                         <InputError message={errors.email} className="mt-1.5" />
 
-                        {/* Selected Customer Details Preview Card */}
                         {selectedCustomer && (
                             <div className="mt-4 p-4 rounded-2xl bg-slate-50/90 border-slate-200/80 border">
                                 <div className="gap-3.5 flex items-start">
@@ -439,7 +433,6 @@ export default function AdministratorForm({
                         )}
                     </div>
 
-                    {/* Roles Checklist Cards */}
                     <div>
                         <div className="mb-3 flex items-center justify-between">
                             <div>
@@ -567,7 +560,6 @@ export default function AdministratorForm({
                         <InputError message={errors.roles} className="mt-2" />
                     </div>
 
-                    {/* Submit Actions */}
                     <div className="pt-5 border-[#F1F5F9] gap-3 flex items-center justify-end border-t">
                         <button
                             type="button"

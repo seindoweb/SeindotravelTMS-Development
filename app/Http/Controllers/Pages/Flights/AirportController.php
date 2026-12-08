@@ -17,4 +17,22 @@ class AirportController extends Controller
     {
         return Inertia::render('Flight/Airports/Index', []);
     }
+
+    /**
+     * create
+     */
+    public function create()
+    {
+        return Inertia::render('Flight/Airports/Create');
+    }
+
+    /**
+     * edit
+     */
+    public function edit(string|int $key)
+    {
+        return Inertia::render('Flight/Airports/Edit', [
+            'airportKey' => (int) $key,
+        ]);
+    }
 }

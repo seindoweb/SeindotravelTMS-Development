@@ -1,7 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Paginate } from '@/types';
 import { Head } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
+import ListAirportTable from './Partials/ListAirportTable';
 
 export default function Index() {
     return (
@@ -22,7 +22,9 @@ export default function Index() {
             }
         >
             <Head title="Airports" />
-            {/* <HotelOrdersList orders={orders} filters={filters} /> */}
+            <div className="mt-6">
+                <ListAirportTable />
+            </div>
         </AuthenticatedLayout>
     );
 }

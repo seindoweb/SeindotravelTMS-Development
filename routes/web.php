@@ -101,6 +101,8 @@ Route::middleware(['auth', 'verified', 'has.role'])->group(function () {
 
         Route::prefix('airports')->name('airports.')->group(function () {
             Route::match(['get', 'post'], '/', [AirportController::class, 'index'])->name('index');
+            Route::match(['get', 'post'], '/create', [AirportController::class, 'create'])->name('create');
+            Route::match(['get', 'post'], '/{key}/edit', [AirportController::class, 'edit'])->name('edit');
         });
     });
 
@@ -228,5 +230,5 @@ Route::get('/test', function () {
     }
 });
 
-require __DIR__ . '/auth.php';
-require __DIR__ . '/locale.php';
+require __DIR__.'/auth.php';
+require __DIR__.'/locale.php';

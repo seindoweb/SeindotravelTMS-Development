@@ -130,7 +130,7 @@ export default function TravellerDetailModal({
                             </div>
                             <div className="min-w-0 pr-8 flex-1">
                                 <div className="gap-2 flex flex-wrap items-center">
-                                    <h2 className="text-sm sm:text-base font-black text-white leading-tight truncate">
+                                    <h2 className="text-base sm:text-lg font-black text-white leading-tight truncate">
                                         {fullName}
                                     </h2>
                                 </div>
