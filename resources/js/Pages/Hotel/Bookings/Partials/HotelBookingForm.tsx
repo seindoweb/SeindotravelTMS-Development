@@ -117,16 +117,15 @@ function HotelBookingForm({
     };
 
     return (
-        <div className="bg-white p-4 rounded-2xl shadow-sm border border-[#E2E8F0]">
-            <div className="gap-4 mb-2 sm:flex-row sm:items-center flex flex-col items-start justify-between">
-                <div>
-                    <h1 className="text-2xl font-bold text-primary">
-                        Search Hotels
-                    </h1>
-                    <p className="mt-1 text-sm text-quaternary">
-                        Find and book accommodations for your clients.
-                    </p>
-                </div>
+        <div className="bg-white py-3 px-4 rounded-2xl shadow-sm border border-[#E2E8F0]">
+            <div className="mb-2 sm:flex-row sm:items-center items-start justify-between">
+                <h1 className="text-2xl font-bold text-primary">
+                    Book Best Hotel Rates
+                </h1>
+                <p className="mt-0 text-sm text-quaternary">
+                    Find and reserve top accommodations for your clients at
+                    exclusive prices.
+                </p>
             </div>
 
             {error && (

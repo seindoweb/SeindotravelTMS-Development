@@ -18,10 +18,7 @@ import FlightPaxPicker, { FlightPaxCount } from './FlightPaxPicker';
 
 export type FlightTripType = 'ONEWAY' | 'ROUNDTRIP' | 'MULTICITY';
 export type FlightCabinClass =
-    | 'ECONOMY'
-    | 'PREMIUM_ECONOMY'
-    | 'BUSINESS'
-    | 'FIRST';
+    'ECONOMY' | 'PREMIUM_ECONOMY' | 'BUSINESS' | 'FIRST';
 
 export interface FlightSearchPayload {
     sectorInfos: {
@@ -202,9 +199,7 @@ export default function FlightBookingForm() {
 
         if (tripType === 'ONEWAY') {
             if (!origin || !destination) {
-                setError(
-                    'Please select both origin and destination airports.',
-                );
+                setError('Please select both origin and destination airports.');
                 return;
             }
             if (origin.code === destination.code) {
@@ -222,9 +217,7 @@ export default function FlightBookingForm() {
             });
         } else if (tripType === 'ROUNDTRIP') {
             if (!origin || !destination) {
-                setError(
-                    'Please select both origin and destination airports.',
-                );
+                setError('Please select both origin and destination airports.');
                 return;
             }
             if (origin.code === destination.code) {
@@ -324,10 +317,10 @@ export default function FlightBookingForm() {
                         className="cursor-pointer focus:outline-none"
                     >
                         <div
-                            className={`gap-2 px-3 py-2 rounded-xl bg-white border inline-flex items-center transition-colors ${
+                            className={`gap-2 px-3 py-2 rounded-xl bg-white inline-flex items-center border transition-colors ${
                                 open
-                                    ? 'border-primary ring-1 ring-primary'
-                                    : 'border-[#E2E8F0] hover:border-gray-400'
+                                    ? 'border-primary ring-primary ring-1'
+                                    : 'hover:border-gray-400 border-[#E2E8F0]'
                             }`}
                         >
                             <Armchair
@@ -355,7 +348,7 @@ export default function FlightBookingForm() {
                         leaveFrom="opacity-100 translate-y-0"
                         leaveTo="opacity-0 translate-y-1"
                     >
-                        <Popover.Panel className="mt-2 py-1.5 bg-white rounded-xl shadow-lg absolute left-0 lg:left-auto lg:right-0 z-50 w-56 border border-[#E2E8F0]">
+                        <Popover.Panel className="mt-2 py-1.5 bg-white rounded-xl shadow-lg left-0 lg:left-auto lg:right-0 w-56 absolute z-50 border border-[#E2E8F0]">
                             {CABIN_CLASS_OPTIONS.map((option) => {
                                 const isSelected = option.value === cabinClass;
                                 return (
@@ -366,7 +359,7 @@ export default function FlightBookingForm() {
                                             setCabinClass(option.value);
                                             close();
                                         }}
-                                        className={`w-full px-3.5 py-2.5 flex items-center justify-between text-left transition-colors ${
+                                        className={`px-3.5 py-2.5 flex w-full items-center justify-between text-left transition-colors ${
                                             isSelected
                                                 ? 'bg-primary/5'
                                                 : 'hover:bg-[#F8FAFC]'
@@ -376,7 +369,7 @@ export default function FlightBookingForm() {
                                             <p className="text-xs font-bold text-primary">
                                                 {option.label}
                                             </p>
-                                            <p className="text-[11px] text-quaternary">
+                                            <p className="text-quaternary text-[11px]">
                                                 {option.description}
                                             </p>
                                         </div>
@@ -405,8 +398,8 @@ export default function FlightBookingForm() {
         rotated = false,
         swapAriaLabel = 'Swap origin and destination',
     ) => (
-        <div className="relative flex flex-col sm:flex-row items-center w-full">
-            <div className="w-full sm:flex-1 min-w-0">
+        <div className="sm:flex-row relative flex w-full flex-col items-center">
+            <div className="min-w-0 sm:flex-1 w-full">
                 <AirportPicker
                     label="From"
                     placeholder="Origin airport"
@@ -423,17 +416,17 @@ export default function FlightBookingForm() {
                 onClick={onSwap}
                 title="Swap origin and destination"
                 aria-label={swapAriaLabel}
-                className="-my-3 sm:my-0 sm:-mx-4 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#E2E8F0] hover:border-primary hover:bg-primary/5 text-primary shadow-sm shrink-0 flex items-center justify-center transition-all active:scale-95"
+                className="-my-3 sm:my-0 sm:-mx-4 w-8 h-8 sm:w-9 sm:h-9 bg-white hover:border-primary hover:bg-primary/5 text-primary shadow-sm z-20 flex shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] transition-all active:scale-95"
             >
                 <ArrowLeftRight
                     size={14}
-                    className={`transition-transform duration-200 rotate-90 sm:rotate-0 ${
+                    className={`sm:rotate-0 rotate-90 transition-transform duration-200 ${
                         rotated ? 'sm:rotate-180' : ''
                     }`}
                 />
             </button>
 
-            <div className="w-full sm:flex-1 min-w-0">
+            <div className="min-w-0 sm:flex-1 w-full">
                 <AirportPicker
                     label="To"
                     placeholder="Destination airport"
@@ -449,24 +442,24 @@ export default function FlightBookingForm() {
 
     return (
         <div className="space-y-4">
-            <div className="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-[#E2E8F0]">
+            <div className="bg-white px-4 py-3 rounded-2xl shadow-sm border border-[#E2E8F0]">
                 {/* Title */}
-                <div className="mb-4">
+                <div className="mb-2">
                     <h1 className="text-2xl font-bold text-primary">
-                        Search Flights
+                        Flight Booking for Clients
                     </h1>
-                    <p className="mt-0.5 text-sm text-quaternary">
-                        Find and book domestic or international flights for your
-                        clients.
+                    <p className="mt-0 text-sm text-quaternary">
+                        Search domestic and international routes to issue
+                        tickets effortlessly.
                     </p>
                 </div>
 
                 {/* Top Options Toolbar: Trip Tabs (left) | Pax, Cabin, Direct (right) */}
-                <div className="gap-3 mb-4 pb-4 border-b border-[#F1F5F9] flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                <div className="gap-3 mb-2 pb-2 lg:flex-row lg:items-center lg:justify-between flex flex-col border-b border-[#F1F5F9]">
                     <div
                         role="tablist"
                         aria-label="Flight trip type"
-                        className="p-1 bg-[#F1F5F9] rounded-xl inline-flex w-full sm:w-auto self-start"
+                        className="p-1 rounded-xl sm:w-auto inline-flex w-full self-start bg-[#F1F5F9]"
                     >
                         {TRIP_TABS.map((tab) => {
                             const Icon = tab.icon;
@@ -478,7 +471,7 @@ export default function FlightBookingForm() {
                                     role="tab"
                                     aria-selected={isActive}
                                     onClick={() => handleTabChange(tab.value)}
-                                    className={`flex-1 sm:flex-none gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center transition-all ${
+                                    className={`sm:flex-none gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold inline-flex flex-1 items-center justify-center transition-all ${
                                         isActive
                                             ? 'bg-white text-primary shadow-sm'
                                             : 'text-quaternary hover:text-primary'
@@ -495,10 +488,10 @@ export default function FlightBookingForm() {
                         <FlightPaxPicker pax={pax} onChange={setPax} compact />
                         {renderCompactCabinPicker()}
                         <label
-                            className={`gap-2 px-3 py-2 rounded-xl border inline-flex items-center cursor-pointer select-none transition-colors ${
+                            className={`gap-2 px-3 py-2 rounded-xl inline-flex cursor-pointer items-center border transition-colors select-none ${
                                 directOnly
                                     ? 'border-primary bg-primary/5 text-primary'
-                                    : 'border-[#E2E8F0] bg-white text-quaternary hover:border-gray-400 hover:text-primary'
+                                    : 'bg-white text-quaternary hover:border-gray-400 hover:text-primary border-[#E2E8F0]'
                             }`}
                         >
                             <input
@@ -518,7 +511,7 @@ export default function FlightBookingForm() {
 
                 {/* Validation Error */}
                 {error && (
-                    <div className="p-3 mb-4 text-sm font-medium text-red-600 border-red-100 rounded-xl bg-red-50 border flex items-center justify-between gap-2">
+                    <div className="gap-2 p-3 mb-4 text-sm font-medium text-red-600 border-red-100 rounded-xl bg-red-50 flex items-center justify-between border">
                         <span>{error}</span>
                         <button
                             type="button"
@@ -581,15 +574,15 @@ export default function FlightBookingForm() {
                         {legs.map((leg, index) => (
                             <div
                                 key={leg.id}
-                                className="gap-2.5 xl:flex-row flex flex-col items-stretch xl:items-center"
+                                className="gap-2.5 xl:flex-row xl:items-center flex flex-col items-stretch"
                             >
                                 {/* Row Number + Mobile Remove */}
-                                <div className="flex items-center justify-between xl:justify-center shrink-0">
+                                <div className="xl:justify-center flex shrink-0 items-center justify-between">
                                     <div className="gap-2 flex items-center">
-                                        <span className="w-7 h-7 rounded-full bg-slate-100 border border-[#E2E8F0] text-primary text-xs font-bold flex items-center justify-center shrink-0">
+                                        <span className="w-7 h-7 bg-slate-100 text-primary text-xs font-bold flex shrink-0 items-center justify-center rounded-full border border-[#E2E8F0]">
                                             {index + 1}
                                         </span>
-                                        <span className="text-xs font-bold text-quaternary uppercase tracking-wider xl:hidden">
+                                        <span className="text-xs font-bold tracking-wider text-quaternary xl:hidden uppercase">
                                             Flight {index + 1}
                                         </span>
                                     </div>
@@ -597,7 +590,7 @@ export default function FlightBookingForm() {
                                         <button
                                             type="button"
                                             onClick={() => removeLeg(index)}
-                                            className="xl:hidden gap-1 text-xs font-semibold text-rose-500 hover:text-rose-600 inline-flex items-center"
+                                            className="gap-1 text-xs font-semibold xl:hidden text-rose-500 hover:text-rose-600 inline-flex items-center"
                                         >
                                             <X size={14} />
                                             <span>Remove</span>
@@ -606,7 +599,7 @@ export default function FlightBookingForm() {
                                 </div>
 
                                 {/* Paired Origin <-> Destination */}
-                                <div className="xl:flex-1 min-w-0">
+                                <div className="min-w-0 xl:flex-1">
                                     {renderPairedAirports(
                                         leg.origin,
                                         leg.destination,
@@ -640,14 +633,14 @@ export default function FlightBookingForm() {
                                 </div>
 
                                 {/* Desktop Remove Button (or spacer for alignment) */}
-                                <div className="hidden xl:flex w-9 shrink-0 items-center justify-center">
+                                <div className="xl:flex w-9 hidden shrink-0 items-center justify-center">
                                     {legs.length > 2 ? (
                                         <button
                                             type="button"
                                             onClick={() => removeLeg(index)}
                                             title={`Remove Flight ${index + 1}`}
                                             aria-label={`Remove Flight ${index + 1}`}
-                                            className="w-9 h-9 rounded-xl border border-transparent text-gray-400 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-100 flex items-center justify-center transition-colors"
+                                            className="text-gray-400 w-9 h-9 rounded-xl hover:text-rose-600 hover:bg-rose-50 hover:border-rose-100 flex items-center justify-center border border-transparent transition-colors"
                                         >
                                             <X size={16} />
                                         </button>
@@ -659,12 +652,12 @@ export default function FlightBookingForm() {
                         ))}
 
                         {/* Multi-city Footer Bar */}
-                        <div className="pt-3 mt-1 border-t border-[#F1F5F9] gap-3 flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                        <div className="pt-3 mt-1 gap-3 sm:flex-row sm:items-center sm:justify-between flex flex-col border-t border-[#F1F5F9]">
                             {legs.length < MAX_MULTICITY_LEGS ? (
                                 <button
                                     type="button"
                                     onClick={addLeg}
-                                    className="gap-1.5 px-4 py-2.5 text-xs font-bold text-primary bg-white border border-dashed border-slate-300 hover:border-primary hover:bg-primary/5 rounded-xl inline-flex items-center justify-center transition-colors"
+                                    className="gap-1.5 px-4 py-2.5 text-xs font-bold text-primary bg-white border-slate-300 hover:border-primary hover:bg-primary/5 rounded-xl inline-flex items-center justify-center border border-dashed transition-colors"
                                 >
                                     <Plus size={14} strokeWidth={2.5} />
                                     <span>
@@ -732,7 +725,7 @@ export default function FlightBookingForm() {
                             </button>
                         </div>
                     </div>
-                    <pre className="p-4 rounded-xl bg-slate-900 text-slate-100 text-xs font-mono overflow-x-auto">
+                    <pre className="p-4 font-mono text-xs rounded-xl bg-slate-900 text-slate-100 overflow-x-auto">
                         {JSON.stringify(submittedPayload, null, 2)}
                     </pre>
                 </div>

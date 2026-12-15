@@ -87,6 +87,7 @@ Route::middleware(['auth', 'verified', 'has.role'])->group(function () {
 
         Route::prefix('bookings')->name('bookings.')->group(function () {
             Route::match(['get', 'post'], '/', [FlightBookingController::class, 'index'])->name('index');
+            Route::match(['get', 'post'], '/search', [FlightBookingController::class, 'search'])->name('search');
         });
 
         Route::prefix('markups')->name('markups.')->group(function () {
@@ -230,5 +231,5 @@ Route::get('/test', function () {
     }
 });
 
-require __DIR__.'/auth.php';
-require __DIR__.'/locale.php';
+require __DIR__ . '/auth.php';
+require __DIR__ . '/locale.php';
