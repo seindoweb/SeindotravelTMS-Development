@@ -58,7 +58,7 @@ export default function DateRangePicker({ checkIn, checkOut, setCheckIn, setChec
     const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     const [currentMonth, setCurrentMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
 
-    const handleDateClick = (date: Date) => {
+    const handleDateClick = (date: Date, close: () => void) => {
         if (activeDateTab === 'checkIn') {
             setCheckIn(date);
             if (checkOut && date > checkOut) {
@@ -74,6 +74,7 @@ export default function DateRangePicker({ checkIn, checkOut, setCheckIn, setChec
                 setCheckOut(null);
             } else {
                 setCheckOut(date);
+                close();
             }
         }
     };
@@ -114,7 +115,7 @@ export default function DateRangePicker({ checkIn, checkOut, setCheckIn, setChec
                             open ? "border-primary ring-1 ring-primary" : "border-[#E2E8F0] hover:border-gray-400"
                         }`}>
 
-                            <div 
+                            <div
                                 onClick={() => setActiveDateTab('checkIn')}
                                 className={`flex-1 px-4 py-2 flex flex-col border-r border-[#E2E8F0] transition-colors rounded-l-xl ${
                                     activeDateTab === 'checkIn' && open ? "bg-blue-50/50" : ""
@@ -122,21 +123,22 @@ export default function DateRangePicker({ checkIn, checkOut, setCheckIn, setChec
                             >
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-quaternary">Check-in</span>
                                 <div className="flex items-center gap-2 mt-0.5">
-                                    <Calendar size={16} className={checkIn ? 'text-primary' : 'text-quaternary-bright'} />
+                                    <Calendar size={15} className={checkIn ? 'text-primary' : 'text-quaternary-bright'} />
                                     <span className={`text-sm truncate ${checkIn ? "font-bold text-primary" : "text-quaternary font-normal"}`}>
                                         {formatDate(checkIn)}
                                     </span>
                                 </div>
                             </div>
 
-                            <div 
+                            <div
                                 onClick={() => setActiveDateTab('checkOut')}
-                                className={`flex-1 px-4 py-2 flex flex-col pl-4 transition-colors rounded-r-xl ${
+                                className={`flex-1 px-4 py-2 flex flex-col transition-colors rounded-r-xl ${
                                     activeDateTab === 'checkOut' && open ? "bg-blue-50/50" : ""
                                 }`}
                             >
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-quaternary">Check-out</span>
                                 <div className="flex items-center gap-2 mt-0.5">
+                                    <Calendar size={15} className={checkOut ? 'text-primary' : 'text-quaternary-bright'} />
                                     <span className={`text-sm truncate ${checkOut ? "font-bold text-primary" : "text-quaternary font-normal"}`}>
                                         {formatDate(checkOut)}
                                     </span>
@@ -154,57 +156,91 @@ export default function DateRangePicker({ checkIn, checkOut, setCheckIn, setChec
                         leaveFrom="opacity-100 translate-y-0"
                         leaveTo="opacity-0 translate-y-1"
                     >
-                        <Popover.Panel className="absolute z-50 left-0 w-full mt-2 bg-white rounded-xl shadow-xl border border-[#E2E8F0] p-3 flex justify-center">
-                            <div className="w-[280px]">
-                                <div className="flex items-center justify-between mb-3">
-                                    <button onClick={prevMonth} type="button" className="p-1 hover:bg-[#F1F5F9] rounded-lg text-primary">
-                                        <ChevronLeft size={16} />
-                                    </button>
-                                    <div className="font-bold text-sm text-primary">
-                                        {MONTH_NAMES[currentMonth.getMonth()]} {currentMonth.getFullYear()}
-                                    </div>
-                                    <button onClick={nextMonth} type="button" className="p-1 hover:bg-[#F1F5F9] rounded-lg text-primary">
-                                        <ChevronRight size={16} />
-                                    </button>
-                                </div>
+                        <Popover.Panel className="mt-2 p-4 bg-white rounded-xl shadow-lg absolute right-0 sm:left-0 z-50 w-72 sm:w-80 border border-[#E2E8F0]">
+                            <div className="mb-3 flex items-center justify-between">
+                                <button
+                                    type="button"
+                                    onClick={prevMonth}
+                                    className="p-1.5 rounded-lg hover:bg-slate-100 text-primary transition-colors"
+                                >
+                                    <ChevronLeft size={16} />
+                                </button>
+                                <span className="text-sm font-bold text-primary">
+                                    {MONTH_NAMES[currentMonth.getMonth()]}{' '}
+                                    {currentMonth.getFullYear()}
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={nextMonth}
+                                    className="p-1.5 rounded-lg hover:bg-slate-100 text-primary transition-colors"
+                                >
+                                    <ChevronRight size={16} />
+                                </button>
+                            </div>
 
-                                <div className="grid grid-cols-7 gap-y-1 text-center mb-1">
-                                    {DAY_NAMES.map(day => (
-                                        <div key={day} className="text-[9px] font-bold text-quaternary uppercase tracking-wider">{day}</div>
-                                    ))}
-                                </div>
-                                
-                                <div className="grid grid-cols-7 gap-y-1 text-center" onMouseLeave={() => setHoverDate(null)}>
-                                    {calendarDays.map((item, idx) => {
-                                        const isSelectedIn = isSameDay(item.date, checkIn);
-                                        const isSelectedOut = isSameDay(item.date, checkOut);
-                                        const isSelected = isSelectedIn || isSelectedOut;
-                                        const inRange = isDateInRange(item.date);
-                                        const isPast = item.date < startOfToday;
+                            <div className="mb-1 grid grid-cols-7 text-center">
+                                {DAY_NAMES.map((day) => (
+                                    <span
+                                        key={day}
+                                        className="py-1 text-[11px] font-bold text-quaternary"
+                                    >
+                                        {day}
+                                    </span>
+                                ))}
+                            </div>
 
-                                        return (
-                                            <div 
-                                                key={idx} 
-                                                className={`h-7 flex items-center justify-center relative ${inRange ? "bg-blue-50" : ""} ${isSelectedIn && checkOut ? "bg-gradient-to-r from-transparent via-blue-50 to-blue-50" : ""} ${isSelectedOut ? "bg-gradient-to-l from-transparent via-blue-50 to-blue-50" : ""}`}
-                                                onMouseEnter={() => !isPast && setHoverDate(item.date)}
-                                            >
-                                                <button
-                                                    type="button"
-                                                    disabled={isPast}
-                                                    onClick={() => handleDateClick(item.date)}
-                                                    className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-medium transition-colors z-10 ${!item.isCurrentMonth && !isSelected ? "text-gray-300" : ""} ${item.isCurrentMonth && !isSelected && !isPast ? "text-primary hover:bg-gray-100" : ""} ${isPast ? "text-gray-200 cursor-not-allowed" : ""} ${isSelected ? "bg-primary text-white font-bold shadow-sm" : ""}`}
-                                                >
-                                                    {item.date.getDate()}
-                                                </button>
-                                            </div>
-                                        );
-                                    })}
-                                </div>
+                            <div
+                                className="grid grid-cols-7 gap-y-0.5 text-center"
+                                onMouseLeave={() => setHoverDate(null)}
+                            >
+                                {calendarDays.map((item, idx) => {
+                                    const isPast = item.date < startOfToday;
+                                    const isSelected =
+                                        isSameDay(item.date, checkIn) ||
+                                        isSameDay(item.date, checkOut);
+                                    const inRange = isDateInRange(item.date);
+                                    const isToday = isSameDay(
+                                        item.date,
+                                        startOfToday,
+                                    );
 
-                                <div className="mt-3 pt-2 border-t border-[#F1F5F9] flex justify-end gap-2">
-                                    <button onClick={() => { setCheckIn(null); setCheckOut(null); }} className="px-2 py-1 text-[11px] font-medium text-quaternary hover:text-primary">Clear</button>
-                                    <button onClick={() => close()} className="px-3 py-1.5 text-xs font-bold text-white bg-primary rounded-lg shadow-sm">Done</button>
-                                </div>
+                                    return (
+                                        <button
+                                            key={idx}
+                                            type="button"
+                                            disabled={isPast}
+                                            onMouseEnter={() =>
+                                                setHoverDate(item.date)
+                                            }
+                                            onMouseLeave={() =>
+                                                setHoverDate(null)
+                                            }
+                                            onClick={() =>
+                                                handleDateClick(
+                                                    item.date,
+                                                    close,
+                                                )
+                                            }
+                                            className={`h-8 w-full text-xs font-medium rounded-lg transition-colors relative ${
+                                                isPast
+                                                    ? 'text-gray-300 cursor-not-allowed'
+                                                    : isSelected
+                                                      ? 'bg-primary text-white font-bold shadow-sm'
+                                                      : inRange
+                                                        ? 'bg-primary/10 text-primary font-semibold rounded-none'
+                                                        : item.isCurrentMonth
+                                                          ? 'text-primary hover:bg-slate-100'
+                                                          : 'text-gray-400 hover:bg-slate-50'
+                                            } ${
+                                                isToday && !isSelected
+                                                    ? 'ring-1 ring-primary/40 font-bold'
+                                                    : ''
+                                            }`}
+                                        >
+                                            {item.date.getDate()}
+                                        </button>
+                                    );
+                                })}
                             </div>
                         </Popover.Panel>
                     </Transition>

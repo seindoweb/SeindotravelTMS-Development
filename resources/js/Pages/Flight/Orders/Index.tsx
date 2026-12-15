@@ -1,7 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Paginate } from '@/types';
 import { Head } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
+import FlightOrdersList from './Partials/FlightOrdersList';
 
 export default function OrderList() {
     return (
@@ -16,13 +16,13 @@ export default function OrderList() {
                         className="sm:block hidden text-[#CBD5E1]"
                     />
                     <span className="text-sm font-bold text-primary truncate">
-                        Flight Bookings
+                        Flight Orders
                     </span>
                 </>
             }
         >
             <Head title="Flight Orders" />
-            {/* <HotelOrdersList orders={orders} filters={filters} /> */}
+            <FlightOrdersList />
         </AuthenticatedLayout>
     );
 }

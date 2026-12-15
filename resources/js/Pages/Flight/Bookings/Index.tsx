@@ -1,7 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Paginate } from '@/types';
 import { Head } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
+import FlightBookingForm from './Partials/FlightBookingForm';
 
 export default function Index() {
     return (
@@ -21,8 +21,8 @@ export default function Index() {
                 </>
             }
         >
-            <Head title="Hotel Orders" />
-            {/* <HotelOrdersList orders={orders} filters={filters} /> */}
+            <Head title="Flight Bookings" />
+            <FlightBookingForm />
         </AuthenticatedLayout>
     );
 }
